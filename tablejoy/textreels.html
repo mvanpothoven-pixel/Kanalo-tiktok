@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Tablejoy text reels 1080x1920 (no logo/font assets needed). textreels.html?v=N, window.seek(t). Hook visible at t=0. -->
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:'DM Sans',sans-serif;color:#123e2c;
+ background:radial-gradient(ellipse at 75% 10%,#fffdf6 0%,#f7f1e2 45%,#efe6cf 100%)}
+.ab{position:absolute}
+.kick{left:84px;top:300px;font-size:34px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#c9a23e}
+.hl{left:80px;right:70px;top:360px;font-weight:800;font-size:100px;line-height:1.02;letter-spacing:-3px}
+.hl i{font-style:italic;color:#c9a23e;font-weight:800}
+.tick{left:80px;right:80px;font-size:46px;font-weight:700;display:flex;gap:26px;align-items:center;background:#fff;border-radius:28px;padding:30px 36px;box-shadow:0 14px 34px rgba(18,62,44,.13);white-space:nowrap}
+.tick b{flex:none;width:60px;height:60px;border-radius:50%;background:#21533d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px}
+.cta{left:70px;right:70px;top:1330px;background:#123e2c;border-radius:56px;padding:56px 60px;color:#f7f3e8}
+.cta .t{font-size:44px;font-weight:600;opacity:.85}
+.cta .u{font-size:86px;font-weight:800;letter-spacing:-2px;margin-top:6px}
+.cta .u span{color:#c9a23e}
+.blob{border-radius:50%;filter:blur(2px)}
+.word{left:0;right:0;bottom:205px;text-align:center;font-size:40px;font-weight:800;letter-spacing:-1px;color:#21533d}
+.word span{color:#c9a23e}
+</style></head><body>
+<div class="ab blob" id="b1" style="width:520px;height:520px;right:-180px;top:120px;background:rgba(201,162,62,.18)"></div>
+<div class="ab blob" id="b2" style="width:420px;height:420px;left:-160px;top:1500px;background:rgba(33,83,61,.10)"></div>
+<div class="ab kick" id="k"></div>
+<div class="ab hl" id="h"></div>
+<div id="ticks"></div>
+<div class="ab cta" id="c"><div class="t" id="ct"></div><div class="u">tablejoy<span>.app</span></div></div>
+<div class="ab word">table<span>joy</span> · more joy, less chaos</div>
+<script>
+const V={
+ 1:{k:'Reviews',h:'Alle reviews<br><i>op één plek</i>',t:['Naast je reserveringen van vandaag','Zie direct wat gasten vinden','Geen losse apps meer'],c:'Bekijk het op'},
+ 2:{k:'Wachtlijst',h:'Afzegging?<br><i>Tafel meteen<br>weer vol.</i>',t:['Wachtlijst in Tablejoy','Vul last-minute gaten op','Geen lege stoel op zaterdag'],c:'Probeer de wachtlijst op'},
+ 3:{k:'Events',h:'Verkoop je<br>proeverij<br><i>vooraf</i>',t:["Wijndiner of chef's table",'Aanbetaling per kaart','Je weet wie er komt'],c:'Zet je event live op'},
+ 4:{k:'Automatisch',h:'Nooit meer zelf<br><i>bellen</i> om te<br>bevestigen',t:['Automatische bevestiging','Herinnering vooraf','In de stijl van jouw zaak'],c:'Laat het over aan'},
+ 5:{k:'Keukenscherm',h:'Weg met de<br><i>bonnenrol</i>',t:['Bestellingen direct in de keuken','Overzichtelijk','En gewoon op volgorde'],c:'Bekijk het keukenscherm op'},
+ 6:{k:'Alles in één',h:'Van reserveren<br>tot <i>afrekenen</i>',t:['Reserveringen','Online bestellingen','Keukenscherm en kassa'],c:'Eén dashboard op'},
+ 7:{k:'December',h:'Een diner<br>cadeau?<br><i>Verkoop het online</i>',t:['Cadeaubonnen op je eigen site','Op tijd voor de feestdagen','Met Tablejoy Pro'],c:'Klaar voor december op'},
+ 8:{k:'Internationaal',h:'Je widget in<br><i>5 talen</i>',t:['Voor toeristen en expats','Reserveren in hun eigen taal','Bij elk betaald plan'],c:'Bekijk het op'},
+ 9:{k:'Gratis proberen',h:'Probeer Tablejoy<br><i>30 dagen gratis</i>',t:['Reserveringen','Online bestellen','Keukenscherm'],c:'Start gratis op'},
+ 10:{k:'Google',h:'Laat gasten<br>boeken vanuit<br><i>Google</i>',t:['Koppel Google-reserveringen','Direct vanuit de zoekresultaten','Gevonden én geboekt'],c:'Koppel het via'},
+};
+const d=V[new URLSearchParams(location.search).get('v')||'1'];
+document.getElementById('k').textContent=d.k;
+document.getElementById('h').innerHTML=d.h;
+document.getElementById('ct').textContent=d.c;
+const lines=(d.h.match(/<br>/g)||[]).length+1;
+const top0=360+lines*106+70;
+const T=d.t.map((s,i)=>{const e=document.createElement('div');e.className='ab tick';e.style.top=(top0+i*150)+'px';e.innerHTML='<b>✓</b>'+s;document.getElementById('ticks').appendChild(e);return e});
+document.getElementById('c').style.top=Math.max(1330,top0+3*150+40)+'px';
+const ease=x=>{x=Math.min(1,Math.max(0,x));return 1-Math.pow(1-x,3)};
+window.seek=t=>{
+ const h=document.getElementById('h');h.style.transform=`scale(${1+0.012*Math.sin(t*1.3)})`;h.style.transformOrigin='left top';
+ document.getElementById('b1').style.transform=`translate(${-30*Math.sin(t*.6)}px,${40*Math.sin(t*.4)}px)`;
+ document.getElementById('b2').style.transform=`translate(${40*Math.sin(t*.5)}px,${-30*Math.sin(t*.7)}px)`;
+ T.forEach((e,i)=>{const p=ease((t-1.0-i*0.7)/0.6);e.style.opacity=p;e.style.transform=`translateX(${(1-p)*-140}px)`});
+ const c=document.getElementById('c');const p=ease((t-3.8)/0.7);c.style.opacity=p;c.style.transform=`translateY(${(1-p)*120}px) scale(${1+0.015*Math.max(0,Math.sin((t-4.5)*3))*(t>4.5)})`;
+};
+seek(0);
+</script></body></html>
