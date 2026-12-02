@@ -111,14 +111,15 @@ def stamp(img):
 
 
 SCS = (W - 2 * 90) / 1206            # screenshots: 900 px wide, centred, so nothing falls off the sides
+S1BOT, S2BOT = 2150, 2270             # stop above the site menu bar and the iPhone browser bar
 S1TOP, S2TOP = 150, 200                # source rows shown at the top of slide 1 and slide 2
 PAGE = (255, 255, 255)
 
 
-def shot_frame(shot, top, shake):
+def shot_frame(shot, top, shake, bottom=None):
     img = Image.new("RGB", (W, H), PAGE)
     h_src = int(H / SCS)
-    src = shot.crop((0, top, shot.width, min(shot.height, top + h_src)))
+    src = shot.crop((0, top, shot.width, min(bottom or shot.height, top + h_src)))   # bottom: cut off the phone/app bars
     im = src.resize((int(src.width * SCS), int(src.height * SCS)), Image.LANCZOS)
     img.paste(im, (int(90 + shake), 0))
     return img
@@ -128,7 +129,7 @@ def to_out(x, y, top, shake=0.0): return 90 + x * SCS + shake, (y - top) * SCS
 
 
 def slide1(t, shake=0.0):
-    img = shot_frame(SHOT, S1TOP, shake)
+    img = shot_frame(SHOT, S1TOP, shake, bottom=S1BOT)
     if t > 1.0:   # red marker around the €200 line
         a = kv.ease(kv.prog(t, 1.0, 1.5))
         x0, y0 = to_out(HL[0], HL[1], S1TOP, shake); x1, y1 = to_out(HL[2], HL[3], S1TOP, shake)
@@ -146,7 +147,7 @@ def credit(img):
 
 
 def slide2(t, shake=0.0):
-    img = shot_frame(SHOT2, S2TOP, shake)
+    img = shot_frame(SHOT2, S2TOP, shake, bottom=S2BOT)
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     for i, (x0, y_0, x1, y_1) in enumerate(NAMES):
         a = kv.ease(kv.prog(t, T_S2 + 0.7 + i * 0.35, T_S2 + 0.85 + i * 0.35))
