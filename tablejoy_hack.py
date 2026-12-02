@@ -7,27 +7,76 @@ Music and sound effects are synthesised (datalek.py / house_music.py); add platf
 """
 import os, sys, subprocess, tempfile
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 import kanalo_video as kv
 import chat_breakup as cb
 import datalek as dl
 
 CONFIG = dict(
-    concept=True,                                   # set False only with confirmed facts + real logo
-    name="TableJoy",
-    color=(32, 160, 120),                           # placeholder brand colour
-    logo=None,                                      # e.g. "assets/tablejoy/logo.png"
-    headline=("Bij TableJoy", "zijn je gasten veilig."),
-    checks=[                                        # VOORBEELD — replace with facts TableJoy can prove
-        "Nooit betaallinks via WhatsApp",
-        "Inloggen met tweestapsverificatie",
-        "Gastgegevens versleuteld in de EU",
-        "AVG-proof, jij houdt de regie",
+    concept=False,                                  # True puts a CONCEPT stamp on every Tablejoy frame
+    # Points answer the hack in the article (fake WhatsApp deposit requests to guests, leaked guest data)
+    # and are each backed by tablejoy.app (home page, privacy policy, switching page) — no invented claims.
+    headline=("Je gasten", "verdienen beter."),
+    checks=[
+        ("Aanbetaling bij het boeken.", "Je gast betaalt direct in jouw eigen widget."),
+        ("Jouw site, jouw huisstijl.", "Gasten zien meteen dat het echt van jou komt."),
+        ("Nooit verkocht of gedeeld.", "Niet aan advertentienetwerken of databrokers."),
+        ("Mensen die je kent.", "Bel, mail of app met het team zelf."),
     ],
-    switch=("Overstappen?", "Gratis.", "Wij zetten je reserveringen over."),
-    end_line="Reserveren zonder zorgen.",
+    switch=("Overstappen?", "30 dagen gratis.", "Wij zetten je reserveringen en gasten over.", "Geen opstartkosten, maandelijks opzegbaar."),
     source="Bron: Het Parool, 2 december 2026",
 )
+
+# Tablejoy house style (from tablejoy.app): cream, deep green, gold; Outfit for headings, Figtree for text
+GREEN, GOLD, CREAM, CREAM2, INK2 = (8, 62, 44), (208, 164, 58), (251, 247, 235), (242, 234, 219), (88, 104, 96)
+FDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "tablejoy")
+_tf = {}
+def TF(family, size, wght):
+    k = (family, size, wght)
+    if k not in _tf:
+        f = ImageFont.truetype(os.path.join(FDIR, "fonts", f"{family}-VF.ttf"), size)
+        f.set_variation_by_axes([wght]); _tf[k] = f
+    return _tf[k]
+
+LOGO = Image.open(os.path.join(FDIR, "logo.png")).convert("RGBA")
+
+
+def logo_on(dark, height):
+    lg = LOGO.resize((int(LOGO.width * height / LOGO.height), height), Image.LANCZOS)
+    if dark:   # deep-green letters become cream on the green background
+        px = np.array(lg); green = (px[..., 1] < 110) & (px[..., 3] > 0) & (px[..., 0] < 90)
+        px[green, 0], px[green, 1], px[green, 2] = CREAM; lg = Image.fromarray(px)
+    return lg
+
+
+def tx(img, s, xy, font, fill, alpha=1.0, anchor="la", italic=False):
+    if alpha <= 0: return
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(lay).text(xy, s, font=font, fill=tuple(fill) + (int(255 * alpha),), anchor=anchor)
+    if italic:   # Outfit has no italic: shear like the brand's slanted accent words
+        yc = xy[1] + (font.size * 0.75 if anchor[1] in 'at' else 0)
+        lay = lay.transform(lay.size, Image.AFFINE, (1, 0.2, -0.2 * yc, 0, 1, 0), resample=Image.BICUBIC)
+    img.paste(lay, (0, 0), lay)
+
+
+def top_bar(img, dark, alpha=1.0):
+    lg = logo_on(dark, 64); lg2 = lg.copy(); lg2.putalpha(lg.split()[3].point(lambda v: int(v * alpha)))
+    img.paste(lg2, (72, 96), lg2)
+    col = CREAM if dark else GREEN
+    f = TF("Figtree", 26, 600); label = "M O R E   J O Y ,   L E S S   C H A O S"
+    d = ImageDraw.Draw(img); w = d.textlength(label, font=f)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl_ = ImageDraw.Draw(lay)
+    dl_.line([(W - 72 - w - 90, 128), (W - 72 - w - 24, 128)], fill=GOLD + (int(255 * alpha),), width=3)
+    dl_.text((W - 72, 128), label, font=f, fill=tuple(col) + (int(255 * alpha),), anchor="rm")
+    img.paste(lay, (0, 0), lay)
+
+
+def pill(img, cx, cy, s="tablejoy.app", alpha=1.0):
+    f = TF("Figtree", 34, 700); d = ImageDraw.Draw(img); w = d.textlength(s, font=f)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dd = ImageDraw.Draw(lay)
+    dd.rounded_rectangle([cx - w / 2 - 34, cy - 34, cx + w / 2 + 34, cy + 34], 34, fill=GOLD + (int(255 * alpha),))
+    dd.text((cx, cy), s, font=f, fill=GREEN + (int(255 * alpha),), anchor="mm"); img.paste(lay, (0, 0), lay)
+
 
 W, H, FPS = 1080, 1920, 30
 BOOM, SWITCH, END, DUR = 5.6, 12.2, 14.8, 17.4
@@ -37,18 +86,10 @@ CROP = (0, 200, SHOT.width, 1940)
 HL = (48, 1088, 917, 1290)          # "200 euro vooruit te betalen" in source px
 
 
-def brand_bg():
-    c = CONFIG["color"]
-    return kv.glow_bg(tuple(int(v * 0.75) for v in c), cy=0.4, strength=0.55)
-
-
-BG2 = brand_bg()
-
-
 def stamp(img):
     if not CONFIG["concept"]: return img
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    d.text((W / 2, H / 2), "CONCEPT", font=kv.F(230, "Black") if True else None, fill=(255, 255, 255, 46), anchor="mm")
+    d.text((W / 2, H / 2), "CONCEPT", font=kv.F(230, "Black") if True else None, fill=(208, 164, 58, 70), anchor="mm")
     lay = lay.rotate(28, resample=Image.BICUBIC)
     img.paste(lay, (0, 0), lay); return img
 
@@ -96,49 +137,47 @@ def act1(t):
     return img
 
 
-def logo_block(img, cy, size, alpha=1.0):
-    if CONFIG["logo"]:
-        lg = Image.open(os.path.join(kv.HERE, CONFIG["logo"])).convert("RGBA")
-        lg.thumbnail((size * 3, size)); lg.putalpha(lg.split()[3].point(lambda v: int(v * alpha)))
-        img.paste(lg, (int(W / 2 - lg.width / 2), int(cy - lg.height / 2)), lg)
-    else:
-        kv.text(img, CONFIG["name"], W / 2, cy, int(size * 0.62), alpha=alpha)
-
-
 def act2(t):
-    img = BG2.copy(); u = t - BOOM
+    img = Image.new("RGB", (W, H), CREAM); u = t - BOOM
+    top_bar(img, False, alpha=kv.ease(kv.prog(u, 0.0, 0.3)))
     l1, l2 = CONFIG["headline"]
-    kv.text(img, l1, W / 2, 300, 76, alpha=kv.ease(kv.prog(u, 0.0, 0.2)))
-    kv.text(img, l2, W / 2, 400, 86, fill=(255, 255, 255), alpha=kv.ease(kv.prog(u, 0.1, 0.3)))
-    for i, s in enumerate(CONFIG["checks"]):
-        t0 = 0.9 + i * 0.75; a = kv.ease(kv.prog(u, t0, t0 + 0.2)); x = 110 + (1 - kv.back(kv.prog(u, t0, t0 + 0.3))) * 80
+    tx(img, l1, (72, 330), TF("Outfit", 104, 600), GREEN, alpha=kv.ease(kv.prog(u, 0.05, 0.3)))
+    tx(img, l2, (72, 452), TF("Outfit", 104, 600), GOLD, alpha=kv.ease(kv.prog(u, 0.2, 0.45)), italic=True)
+    for i, (title, sub) in enumerate(CONFIG["checks"]):
+        t0 = 0.9 + i * 0.8; a = kv.ease(kv.prog(u, t0, t0 + 0.25)); dx = (1 - kv.ease(kv.prog(u, t0, t0 + 0.35))) * 60
         if a <= 0: continue
-        y = 600 + i * 130
+        y = 760 + i * 215
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-        d.ellipse([x, y - 36, x + 72, y + 36], fill=(255, 255, 255, int(255 * a)))
-        c = CONFIG["color"]
-        d.line([(x + 19, y), (x + 32, y + 14), (x + 55, y - 15)], fill=tuple(c) + (int(255 * a),), width=10)
-        d.text((x + 104, y), s, font=kv.F(52, "Bold"), fill=(255, 255, 255, int(255 * a)), anchor="lm")
+        x = 72 + dx
+        d.rounded_rectangle([x, y, x + 96, y + 96], 24, fill=GREEN + (int(255 * a),))
+        d.line([(x + 28, y + 50), (x + 43, y + 64), (x + 70, y + 34)], fill=CREAM + (int(255 * a),), width=8, joint="curve")
+        d.text((x + 132, y + 10), title, font=TF("Outfit", 52, 600), fill=GREEN + (int(255 * a),), anchor="la")
+        d.text((x + 132, y + 74), sub, font=TF("Figtree", 34, 400), fill=INK2 + (int(255 * a),), anchor="la")
         img.paste(lay, (0, 0), lay)
-    logo_block(img, 1500, 180, alpha=kv.ease(kv.prog(u, 3.8, 4.3)))
+    tx(img, "Bron: tablejoy.app", (72, 1700), TF("Figtree", 28, 500), INK2, alpha=0.8 * kv.ease(kv.prog(u, 3.8, 4.2)))
     if u < 0.3: img = Image.blend(img, Image.new("RGB", (W, H), (255, 255, 255)), 0.9 * (1 - u / 0.3))
     return stamp(img)
 
 
 def act3(t):
-    img = BG2.copy(); u = t - SWITCH
-    a, b, c = CONFIG["switch"]
-    kv.text(img, a, W / 2, 720, 92, alpha=kv.ease(kv.prog(u, 0, 0.25)))
-    p = kv.back(kv.prog(u, 0.3, 0.6))
-    kv.text(img, b, W / 2, 880, int(150 * (0.7 + 0.3 * p)), alpha=kv.ease(kv.prog(u, 0.3, 0.45)))
-    kv.text(img, c, W / 2, 1060, 52, w="Medium", alpha=kv.ease(kv.prog(u, 0.9, 1.2)))
+    img = Image.new("RGB", (W, H), GREEN); u = t - SWITCH
+    top_bar(img, True)
+    a, b, c, d2 = CONFIG["switch"]
+    tx(img, a, (72, 700), TF("Outfit", 112, 600), CREAM, alpha=kv.ease(kv.prog(u, 0, 0.25)))
+    tx(img, b, (72, 840), TF("Outfit", 112, 600), GOLD, alpha=kv.ease(kv.prog(u, 0.3, 0.55)), italic=True)
+    tx(img, c, (72, 1050), TF("Figtree", 44, 500), CREAM2, alpha=kv.ease(kv.prog(u, 0.9, 1.2)))
+    tx(img, d2, (72, 1120), TF("Figtree", 44, 500), CREAM2, alpha=kv.ease(kv.prog(u, 1.2, 1.5)))
+    pill(img, 72 + 160, 1290, alpha=kv.ease(kv.prog(u, 1.5, 1.8)))
     return stamp(img)
 
 
 def endcard():
-    img = BG2.copy()
-    logo_block(img, 820, 260)
-    kv.text(img, CONFIG["end_line"], W / 2, 1040, 58, w="Medium")
+    img = Image.new("RGB", (W, H), GREEN)
+    lg = logo_on(True, 190); img.paste(lg, (W // 2 - lg.width // 2, 640), lg)
+    tx(img, "More joy,", (W / 2, 940), TF("Outfit", 104, 600), CREAM, anchor="mm")
+    tx(img, "less chaos.", (W / 2 - 10, 1060), TF("Outfit", 104, 600), GOLD, anchor="mm", italic=True)
+    tx(img, "Minder gedoe met reserveringen, meer tijd voor je gasten.", (W / 2, 1180), TF("Figtree", 34, 400), CREAM2, anchor="mm")
+    pill(img, W / 2, 1330)
     return stamp(img)
 
 
