@@ -196,6 +196,50 @@ def frame(t):
     return END_IMG
 
 
+# ---------- sound: an off-key, squeaky recorder from the first frame (own melody, not a cover) ----------
+SR = dl.SR
+
+
+def recorder_note(f, dur, cents, squeak, rng):
+    n = int(dur * SR); t = np.arange(n) / SR
+    f = f * 2 ** (cents / 1200)
+    wob = 1 + 0.012 * np.sin(2 * np.pi * 5.2 * t + rng.random() * 6) + 0.006 * np.sin(2 * np.pi * 0.7 * t)
+    if squeak:   # overblown crack on the attack
+        wob = wob * np.where(t < 0.09, 2.0, 1.0)
+    ph = 2 * np.pi * np.cumsum(f * wob) / SR
+    tone = np.sin(ph) + 0.18 * np.sin(3 * ph) + 0.06 * np.sin(5 * ph)
+    breath = dl.np.convolve(rng.standard_normal(n), np.ones(6) / 6, "same") * 0.12
+    chiff = rng.standard_normal(n) * np.exp(-t * 60) * 0.35
+    env = np.minimum(1, t * 25) * np.minimum(1, (dur - t) * 10)
+    return (tone + breath + chiff) * env
+
+
+def ugly_recorder(total):
+    rng = np.random.default_rng(4)
+    # (MIDI note, length s, cents off, squeak)
+    notes = [(69, 0.55, -30, False), (72, 0.55, 40, True), (71, 0.45, -45, False), (69, 0.7, 25, False),
+             (64, 0.9, -35, True), (65, 0.45, 50, False), (64, 0.45, -20, False), (62, 0.45, 35, False),
+             (59, 1.3, -60, True)]
+    out = np.zeros(int(total * SR)); at = 0.05
+    for m, d, c, sq in notes:
+        x = recorder_note(440 * 2 ** ((m - 69) / 12), d * 0.95, c, sq, rng)
+        s0 = int(at * SR); e = min(len(out), s0 + len(x)); out[s0:e] += x[:e - s0]; at += d
+    return out * 0.38
+
+
+def soundtrack(tmp, silent):
+    fx = np.zeros(int(DUR * SR))
+    if not silent: dl.add(fx, ugly_recorder(BOOM - 0.1), 0.0, 1.0)
+    dl.add(fx, dl.pop(), 1.9, 0.9)
+    dl.add(fx, dl.whoosh(0.55), BOOM - 0.55, 0.9); dl.add(fx, dl.boom(), BOOM, 0.8)
+    for i in range(4): dl.add(fx, dl.pop(), BOOM + 0.9 + i * 0.8, 0.7)
+    dl.add(fx, dl.boom() * 0.5, SWITCH + 0.3, 0.6)
+    dl.write(f"{tmp}/fx.wav", fx)
+    if silent: return [f"{tmp}/fx.wav"]
+    house2.make(f"{tmp}/house.wav", DUR - BOOM, seed=11)
+    return [f"{tmp}/fx.wav", f"{tmp}/house.wav"]
+
+
 def main(out, silent=False):
     tmp = tempfile.mkdtemp()
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
@@ -203,7 +247,7 @@ def main(out, silent=False):
     for i in range(int(DUR * FPS)):
         p.stdin.write(frame(i / FPS).tobytes())
     p.stdin.close(); p.wait()
-    aud = dl.soundtrack(tmp, silent)
+    aud = soundtrack(tmp, silent)
     if silent:
         fc = "[1]alimiter=limit=0.89,afade=t=out:st=%.2f:d=0.5[a]" % (DUR - 0.5); ins = ["-i", aud[0]]
     else:
