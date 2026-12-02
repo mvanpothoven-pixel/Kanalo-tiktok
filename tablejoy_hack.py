@@ -89,9 +89,9 @@ def pill(img, cx, cy, s="tablejoy.app", alpha=1.0):
 
 
 W, H, FPS = 1080, 1920, 30
-BOOM, SWITCH, END, DUR = 9.0, 17.2, 19.8, 22.4
+BOOM, SWITCH, END, DUR = 7.8, 16.0, 18.6, 21.2
 SIDE = 120   # side margin: taller iPhone screens crop ~100 px off each side of a 9:16 reel
-T_S2, T_SCAM, T_OH, T_WAIT = 2.8, 5.2, 5.8, 7.0     # build-up with the turntable runs 7.0 → 9.0     # slide 2 (names), fake message, oh no, wait
+T_S2, T_SCAM, T_OH, T_WAIT = 2.8, 5.2, 5.8, 7.0     # slide 2 (names), fake message, oh no, wait     # slide 2 (names), fake message, oh no, wait
 SHOT2 = Image.open(os.path.join(kv.HERE, "assets", "tablejoy", "parool_namen.png")).convert("RGB")
 CROP2 = (0, 421, SHOT2.width, 421 + SHOT2.width * 16 // 9)   # full 9:16 frame; names land above the caption zone
 _k = SHOT2.width / 920                               # boxes measured on a 920-px-wide view
@@ -158,42 +158,6 @@ def slide2(t, shake=0.0):
     credit(img); return img
 
 
-def turntable(under, t):
-    """'Wacht even…' + a record that spins up faster and faster towards the drop."""
-    u = t - T_WAIT; span = BOOM - T_WAIT; a = kv.ease(kv.prog(u, 0, 0.35))
-    img = Image.blend(under, Image.new("RGB", (W, H), (14, 12, 10)), 0.85 * a)
-    d = ImageDraw.Draw(img)
-    cx, cy, R = W / 2, 1000, 330
-    # plinth
-    d.rounded_rectangle([cx - 420, cy - 400, cx + 420, cy + 400], 46, fill=(38, 32, 26))
-    d.rounded_rectangle([cx - 404, cy - 384, cx + 404, cy + 384], 38, outline=(70, 60, 48), width=3)
-    # spinning record: angle grows with the square of time (it accelerates)
-    ang = 360 * (0.6 * u + 1.6 * u * u / span)
-    rec = Image.new("RGBA", (2 * R, 2 * R), (0, 0, 0, 0)); r = ImageDraw.Draw(rec)
-    r.ellipse([0, 0, 2 * R - 1, 2 * R - 1], fill=(16, 16, 18))
-    for k in range(12):
-        rr = R - 18 - k * 17; r.ellipse([R - rr, R - rr, R + rr, R + rr], outline=(36, 36, 40), width=2)
-    r.pieslice([10, 10, 2 * R - 10, 2 * R - 10], 20, 48, fill=(60, 60, 66, 90))      # sheen that shows the spin
-    r.ellipse([R - 120, R - 120, R + 120, R + 120], fill=GOLD)
-    lg = LOGO.resize((180, int(180 * LOGO.height / LOGO.width)), Image.LANCZOS)
-    rec.paste(lg, (R - 90, R - lg.height // 2), lg)
-    r.ellipse([R - 9, R - 9, R + 9, R + 9], fill=(14, 12, 10))
-    rec = rec.rotate(-ang, resample=Image.BICUBIC)
-    img.paste(rec, (int(cx - R), int(cy - R)), rec)
-    # tone arm swings onto the record
-    arm = kv.ease(kv.prog(u, 0.15, 0.6))
-    px, py = cx + 340, cy - 300; ex = px - 150 - 120 * arm; ey = py + 330 + 40 * arm
-    d.ellipse([px - 34, py - 34, px + 34, py + 34], fill=(150, 140, 125))
-    d.line([(px, py), (ex, ey)], fill=(200, 192, 178), width=12)
-    d.rounded_rectangle([ex - 22, ey - 10, ex + 22, ey + 34], 6, fill=(200, 192, 178))
-    dl.rich_center(img, "Wacht even…", 520, 84, alpha=a)
-    # last moment: everything shakes harder
-    if u > span - 0.5:
-        k = (u - (span - 0.5)) / 0.5; dx = int(np.sin(u * 90) * 14 * k)
-        img = img.transform(img.size, Image.AFFINE, (1, 0, dx, 0, 1, 0))
-    return img
-
-
 def act1(t):
     shake = np.sin(t * 55) * 10 * max(0, 1 - (t - T_OH) / 1.6) if t > T_OH else 0.0
     if t < T_S2:
@@ -214,7 +178,9 @@ def act1(t):
         dl.rich_center(img, "Oh nee. Oh nee.", 1060, 66, alpha=a)
         dl.rich_center(img, "Oh nee nee nee.", 1150, 66, alpha=a)
     if t > T_WAIT:
-        img = turntable(img, t)
+        a = kv.ease(kv.prog(t, T_WAIT, T_WAIT + 0.4))
+        img = Image.blend(img, Image.new("RGB", (W, H), (0, 0, 0)), 0.6 * a)
+        dl.rich_center(img, "Wacht even…", H / 2 - 30, 84, alpha=a)
     return img
 
 
@@ -320,16 +286,33 @@ def riser(d=2.0):
     return (y * 0.7 + tone) * r ** 1.8 * 0.75
 
 
+def vinyl_rewind(tmp, d=0.7):
+    """A record pulled backwards: a bar of the house track played in reverse, speeding up, with crackle."""
+    house2.make(f"{tmp}/rw_src.wav", 2.0, seed=11)
+    import wave as _w
+    with _w.open(f"{tmp}/rw_src.wav") as w: raw = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, 2).mean(1) / 32768
+    src = raw[::-1]                                     # backwards
+    n = int(d * SR); r = np.arange(n) / n
+    speed = 1.2 + 5.5 * r ** 1.6                         # spins up fast
+    idx = np.cumsum(speed); idx = idx[idx < len(src) - 1]
+    y = np.interp(idx, np.arange(len(src)), src)
+    m = len(y); rr = np.arange(m) / m
+    crackle = (np.random.default_rng(5).random(m) > 0.997) * np.random.default_rng(6).standard_normal(m) * 0.6
+    y = (y / (np.max(np.abs(y)) + 1e-9) + crackle) * np.minimum(1, rr * 8) * (1 - rr ** 6)
+    return y * 0.8
+
+
 def soundtrack(tmp, silent, mode=None):
     if mode == "boom":   # only the build-up and the drop
-        fx = np.zeros(int(DUR * SR)); dl.add(fx, riser(BOOM - T_WAIT), T_WAIT, 1.0); dl.add(fx, dl.boom(), BOOM, 0.95)
+        fx = np.zeros(int(DUR * SR)); dl.add(fx, riser(2.2), BOOM - 2.2, 0.8)
+        rw = vinyl_rewind(tmp); dl.add(fx, rw, BOOM - len(rw) / SR - 0.02, 1.0); dl.add(fx, dl.boom(), BOOM, 0.95)
         dl.write(f"{tmp}/fx.wav", fx); return [f"{tmp}/fx.wav"]
 
     fx = np.zeros(int(DUR * SR))
     if not silent: dl.add(fx, ugly_recorder(BOOM - 0.1), 0.0, 1.0)
     dl.add(fx, dl.whoosh(0.35), T_S2 - 0.1, 0.6); dl.add(fx, dl.pop(), T_SCAM, 0.9)
     for i in range(4): dl.add(fx, dl.pop(), T_S2 + 0.7 + i * 0.35, 0.6)
-    dl.add(fx, riser(BOOM - T_WAIT), T_WAIT, 0.9); dl.add(fx, dl.boom(), BOOM, 0.8)
+    dl.add(fx, riser(2.2), BOOM - 2.2, 0.7); rw = vinyl_rewind(tmp); dl.add(fx, rw, BOOM - len(rw) / SR - 0.02, 0.9); dl.add(fx, dl.boom(), BOOM, 0.8)
     for i in range(len(CONFIG['checks'])): dl.add(fx, dl.pop(), BOOM + 0.8 + i * 0.5, 0.6)
     dl.add(fx, dl.boom() * 0.5, SWITCH + 0.3, 0.6)
     dl.write(f"{tmp}/fx.wav", fx)
