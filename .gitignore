@@ -1,2 +1,5 @@
 __pycache__/
 *.tmp.mp4
+
+# Third-party screenshots (news articles) stay local, not in this public repo
+assets/tablejoy/parool_*.png
