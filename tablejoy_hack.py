@@ -21,10 +21,17 @@ CONFIG = dict(
     # and are each backed by tablejoy.app (home page, privacy policy, switching page) — no invented claims.
     headline=("Je gasten", "verdienen beter."),
     checks=[
-        ("Aanbetaling bij het boeken.", "Je gast betaalt direct in jouw eigen widget."),
-        ("Jouw site, jouw huisstijl.", "Gasten zien meteen dat het echt van jou komt."),
+        # answers the fake €200 deposit messages
+        ("Aanbetaling in je eigen widget.", "Je gast betaalt bij het boeken, op jouw site."),
+        ("Berichten in jouw huisstijl.", "Bevestigingen en herinneringen die gasten herkennen."),
+        ("Geen boekingspagina van een ander.", "Gasten reserveren rechtstreeks bij jou."),
+        # answers the leaked guest data
+        ("Jij blijft eigenaar van je gasten.", "Wij verwerken hun gegevens alleen namens jou."),
         ("Nooit verkocht of gedeeld.", "Niet aan advertentienetwerken of databrokers."),
-        ("Mensen die je kent.", "Bel, mail of app met het team zelf."),
+        ("Geen tracking.", "Geen cookies van derden, geen advertentie-SDK's."),
+        ("Wachtwoorden versleuteld.", "Opgeslagen als hash, nooit leesbaar."),
+        # answers 'who do I call when it goes wrong'
+        ("Een team dat je kent.", "Bel, mail of app. Meestal binnen een werkdag antwoord."),
     ],
     switch=("Overstappen?", "30 dagen gratis.", "Wij zetten je reserveringen en gasten over.", "Geen opstartkosten, maandelijks opzegbaar."),
     source="Bron: Het Parool, 2 december 2026",
@@ -82,7 +89,7 @@ def pill(img, cx, cy, s="tablejoy.app", alpha=1.0):
 
 
 W, H, FPS = 1080, 1920, 30
-BOOM, SWITCH, END, DUR = 7.8, 14.4, 17.0, 19.6
+BOOM, SWITCH, END, DUR = 7.8, 16.0, 18.6, 21.2
 T_S2, T_SCAM, T_OH, T_WAIT = 2.8, 5.2, 5.8, 7.0     # slide 2 (names), fake message, oh no, wait
 SHOT2 = Image.open(os.path.join(kv.HERE, "assets", "tablejoy", "parool_namen.png")).convert("RGB")
 CROP2 = (0, 340, SHOT2.width, 2290)                  # photo, byline and the paragraph naming the systems
@@ -183,20 +190,20 @@ def act2(t):
     img = Image.new("RGB", (W, H), CREAM); u = t - BOOM
     top_bar(img, False, alpha=kv.ease(kv.prog(u, 0.0, 0.3)))
     l1, l2 = CONFIG["headline"]
-    tx(img, l1, (72, 330), TF("Outfit", 104, 600), GREEN, alpha=kv.ease(kv.prog(u, 0.05, 0.3)))
-    tx(img, l2, (72, 452), TF("Outfit", 104, 600), GOLD, alpha=kv.ease(kv.prog(u, 0.2, 0.45)), italic=True)
+    tx(img, l1, (72, 240), TF("Outfit", 104, 600), GREEN, alpha=kv.ease(kv.prog(u, 0.05, 0.3)))
+    tx(img, l2, (72, 362), TF("Outfit", 104, 600), GOLD, alpha=kv.ease(kv.prog(u, 0.2, 0.45)), italic=True)
     for i, (title, sub) in enumerate(CONFIG["checks"]):
-        t0 = 0.9 + i * 0.8; a = kv.ease(kv.prog(u, t0, t0 + 0.25)); dx = (1 - kv.ease(kv.prog(u, t0, t0 + 0.35))) * 60
+        t0 = 0.8 + i * 0.5; a = kv.ease(kv.prog(u, t0, t0 + 0.25)); dx = (1 - kv.ease(kv.prog(u, t0, t0 + 0.35))) * 60
         if a <= 0: continue
-        y = 760 + i * 215
+        y = 600 + i * 150
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
         x = 72 + dx
-        d.rounded_rectangle([x, y, x + 96, y + 96], 24, fill=GREEN + (int(255 * a),))
-        d.line([(x + 28, y + 50), (x + 43, y + 64), (x + 70, y + 34)], fill=CREAM + (int(255 * a),), width=8, joint="curve")
-        d.text((x + 132, y + 10), title, font=TF("Outfit", 52, 600), fill=GREEN + (int(255 * a),), anchor="la")
-        d.text((x + 132, y + 74), sub, font=TF("Figtree", 34, 400), fill=INK2 + (int(255 * a),), anchor="la")
+        d.rounded_rectangle([x, y, x + 80, y + 80], 20, fill=GREEN + (int(255 * a),))
+        d.line([(x + 23, y + 42), (x + 36, y + 54), (x + 58, y + 28)], fill=CREAM + (int(255 * a),), width=7, joint="curve")
+        d.text((x + 108, y + 4), title, font=TF("Outfit", 46, 600), fill=GREEN + (int(255 * a),), anchor="la")
+        d.text((x + 108, y + 62), sub, font=TF("Figtree", 31, 400), fill=INK2 + (int(255 * a),), anchor="la")
         img.paste(lay, (0, 0), lay)
-    tx(img, "Bron: tablejoy.app", (72, 1700), TF("Figtree", 28, 500), INK2, alpha=0.8 * kv.ease(kv.prog(u, 3.8, 4.2)))
+    tx(img, "Bron: tablejoy.app", (72, 1830), TF("Figtree", 28, 500), INK2, alpha=0.8 * kv.ease(kv.prog(u, 4.6, 5.0)))
     if u < 0.3: img = Image.blend(img, Image.new("RGB", (W, H), (255, 255, 255)), 0.9 * (1 - u / 0.3))
     return stamp(img)
 
@@ -273,7 +280,7 @@ def soundtrack(tmp, silent):
     dl.add(fx, dl.whoosh(0.35), T_S2 - 0.1, 0.6); dl.add(fx, dl.pop(), T_SCAM, 0.9)
     for i in range(4): dl.add(fx, dl.pop(), T_S2 + 0.7 + i * 0.35, 0.6)
     dl.add(fx, dl.whoosh(0.55), BOOM - 0.55, 0.9); dl.add(fx, dl.boom(), BOOM, 0.8)
-    for i in range(4): dl.add(fx, dl.pop(), BOOM + 0.9 + i * 0.8, 0.7)
+    for i in range(len(CONFIG['checks'])): dl.add(fx, dl.pop(), BOOM + 0.8 + i * 0.5, 0.6)
     dl.add(fx, dl.boom() * 0.5, SWITCH + 0.3, 0.6)
     dl.write(f"{tmp}/fx.wav", fx)
     if silent: return [f"{tmp}/fx.wav"]
