@@ -11,6 +11,9 @@ from PIL import Image, ImageDraw, ImageFont
 import kanalo_video as kv
 import chat_breakup as cb
 import datalek as dl
+import house2
+
+dl.hm = house2   # punchier house after the drop (same make(path, dur, seed) signature)
 
 CONFIG = dict(
     concept=False,                                  # True puts a CONCEPT stamp on every Tablejoy frame
@@ -204,7 +207,7 @@ def main(out, silent=False):
     if silent:
         fc = "[1]alimiter=limit=0.89,afade=t=out:st=%.2f:d=0.5[a]" % (DUR - 0.5); ins = ["-i", aud[0]]
     else:
-        fc = ("[1]volume=1.0[f];[2]adelay=%d|%d,volume=0.6[m];[f][m]amix=inputs=2:normalize=0,alimiter=limit=0.89,afade=t=out:st=%.2f:d=0.6[a]"
+        fc = ("[1]volume=1.0[f];[2]adelay=%d|%d,volume=0.5[m];[f][m]amix=inputs=2:normalize=0,alimiter=limit=0.89,afade=t=out:st=%.2f:d=0.6[a]"
               % (BOOM * 1000, BOOM * 1000, DUR - 0.6)); ins = ["-i", aud[0], "-i", aud[1]]
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{tmp}/v.mp4", *ins, "-filter_complex", fc,
                     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
