@@ -71,13 +71,13 @@ def tx(img, s, xy, font, fill, alpha=1.0, anchor="la", italic=False):
 
 def top_bar(img, dark, alpha=1.0):
     lg = logo_on(dark, 64); lg2 = lg.copy(); lg2.putalpha(lg.split()[3].point(lambda v: int(v * alpha)))
-    img.paste(lg2, (72, 96), lg2)
+    img.paste(lg2, (72, 250), lg2)
     col = CREAM if dark else GREEN
     f = TF("Figtree", 26, 600); label = "M O R E   J O Y ,   L E S S   C H A O S"
     d = ImageDraw.Draw(img); w = d.textlength(label, font=f)
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl_ = ImageDraw.Draw(lay)
-    dl_.line([(W - 72 - w - 90, 128), (W - 72 - w - 24, 128)], fill=GOLD + (int(255 * alpha),), width=3)
-    dl_.text((W - 72, 128), label, font=f, fill=tuple(col) + (int(255 * alpha),), anchor="rm")
+    dl_.line([(W - 72 - w - 90, 282), (W - 72 - w - 24, 282)], fill=GOLD + (int(255 * alpha),), width=3)
+    dl_.text((W - 72, 282), label, font=f, fill=tuple(col) + (int(255 * alpha),), anchor="rm")
     img.paste(lay, (0, 0), lay)
 
 
@@ -92,12 +92,12 @@ W, H, FPS = 1080, 1920, 30
 BOOM, SWITCH, END, DUR = 7.8, 16.0, 18.6, 21.2
 T_S2, T_SCAM, T_OH, T_WAIT = 2.8, 5.2, 5.8, 7.0     # slide 2 (names), fake message, oh no, wait
 SHOT2 = Image.open(os.path.join(kv.HERE, "assets", "tablejoy", "parool_namen.png")).convert("RGB")
-CROP2 = (0, 340, SHOT2.width, 2290)                  # photo, byline and the paragraph naming the systems
+CROP2 = (0, 421, SHOT2.width, 421 + SHOT2.width * 16 // 9)   # full 9:16 frame; names land above the caption zone
 _k = SHOT2.width / 920                               # boxes measured on a 920-px-wide view
 NAMES = [tuple(int(v * _k) for v in b) for b in [(505, 1385, 737, 1432), (37, 1443, 260, 1492), (272, 1443, 442, 1492), (504, 1443, 700, 1492)]]
 SHOT = Image.open(os.path.join(kv.HERE, "assets", "tablejoy", "parool_kop.png")).convert("RGB")
 # crop: masthead → end of the intro paragraph (source px), drop the status bar and app chrome
-CROP = (0, 200, SHOT.width, 1940)
+CROP = (0, 150, SHOT.width, 150 + SHOT.width * 16 // 9)       # full 9:16 frame from just below the status bar
 HL = (48, 1088, 917, 1290)          # "200 euro vooruit te betalen" in source px
 
 
@@ -121,7 +121,7 @@ def slide1(t, shake=0.0):
     tx = W / 2 - fx; ty = 900 - fy
     x0 = shake
     y_rest = (H - src.height * sc0) / 2
-    yy = y_rest + (min(y_rest, ty) - y_rest) * 0.6 * kv.ease(kv.prog(t, 0.6, 2.6))
+    yy = 0   # the screenshot fills the frame; no push (it would open a gap)
     img.paste(im, (int(x0), int(yy)))
     # red marker circle around the €200 line
     if t > 1.0:
@@ -133,23 +133,23 @@ def slide1(t, shake=0.0):
         img.paste(lay, (0, 0), lay)
     # source credit
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    d.rounded_rectangle([40, H - 120, 40 + d.textlength(CONFIG["source"], font=kv.F(34, "Medium")) + 40, H - 60], 14, fill=(0, 0, 0, 150))
-    d.text((60, H - 90), CONFIG["source"], font=kv.F(34, "Medium"), fill=(255, 255, 255, 230), anchor="lm")
+    d.rounded_rectangle([40, 240, 40 + d.textlength(CONFIG["source"], font=kv.F(34, "Medium")) + 40, 300], 14, fill=(0, 0, 0, 160))
+    d.text((60, 270), CONFIG["source"], font=kv.F(34, "Medium"), fill=(255, 255, 255, 235), anchor="lm")
     img.paste(lay, (0, 0), lay)
     return img
 
 
 def credit(img):
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    d.rounded_rectangle([40, H - 120, 40 + d.textlength(CONFIG["source"], font=kv.F(34, "Medium")) + 40, H - 60], 14, fill=(0, 0, 0, 150))
-    d.text((60, H - 90), CONFIG["source"], font=kv.F(34, "Medium"), fill=(255, 255, 255, 230), anchor="lm")
+    d.rounded_rectangle([40, 240, 40 + d.textlength(CONFIG["source"], font=kv.F(34, "Medium")) + 40, 300], 14, fill=(0, 0, 0, 160))
+    d.text((60, 270), CONFIG["source"], font=kv.F(34, "Medium"), fill=(255, 255, 255, 235), anchor="lm")
     img.paste(lay, (0, 0), lay)
 
 
 def slide2(t, shake=0.0):
     img = Image.new("RGB", (W, H), (245, 245, 243))
     src = SHOT2.crop(CROP2); sc = W / src.width
-    im = src.resize((W, int(src.height * sc)), Image.LANCZOS); y0 = (H - im.height) // 2
+    im = src.resize((W, int(src.height * sc)), Image.LANCZOS); y0 = 0
     img.paste(im, (int(shake), y0))
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     for i, (x0, y_0, x1, y_1) in enumerate(NAMES):
@@ -190,20 +190,20 @@ def act2(t):
     img = Image.new("RGB", (W, H), CREAM); u = t - BOOM
     top_bar(img, False, alpha=kv.ease(kv.prog(u, 0.0, 0.3)))
     l1, l2 = CONFIG["headline"]
-    tx(img, l1, (72, 240), TF("Outfit", 104, 600), GREEN, alpha=kv.ease(kv.prog(u, 0.05, 0.3)))
-    tx(img, l2, (72, 362), TF("Outfit", 104, 600), GOLD, alpha=kv.ease(kv.prog(u, 0.2, 0.45)), italic=True)
+    tx(img, l1, (72, 350), TF("Outfit", 92, 600), GREEN, alpha=kv.ease(kv.prog(u, 0.05, 0.3)))
+    tx(img, l2, (72, 458), TF("Outfit", 92, 600), GOLD, alpha=kv.ease(kv.prog(u, 0.2, 0.45)), italic=True)
     for i, (title, sub) in enumerate(CONFIG["checks"]):
         t0 = 0.8 + i * 0.5; a = kv.ease(kv.prog(u, t0, t0 + 0.25)); dx = (1 - kv.ease(kv.prog(u, t0, t0 + 0.35))) * 60
         if a <= 0: continue
-        y = 600 + i * 150
+        y = 600 + i * 110
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
         x = 72 + dx
-        d.rounded_rectangle([x, y, x + 80, y + 80], 20, fill=GREEN + (int(255 * a),))
-        d.line([(x + 23, y + 42), (x + 36, y + 54), (x + 58, y + 28)], fill=CREAM + (int(255 * a),), width=7, joint="curve")
-        d.text((x + 108, y + 4), title, font=TF("Outfit", 46, 600), fill=GREEN + (int(255 * a),), anchor="la")
-        d.text((x + 108, y + 62), sub, font=TF("Figtree", 31, 400), fill=INK2 + (int(255 * a),), anchor="la")
+        d.rounded_rectangle([x, y, x + 70, y + 70], 18, fill=GREEN + (int(255 * a),))
+        d.line([(x + 20, y + 37), (x + 31, y + 48), (x + 51, y + 24)], fill=CREAM + (int(255 * a),), width=6, joint="curve")
+        d.text((x + 96, y + 2), title, font=TF("Outfit", 40, 600), fill=GREEN + (int(255 * a),), anchor="la")
+        d.text((x + 96, y + 52), sub, font=TF("Figtree", 27, 400), fill=INK2 + (int(255 * a),), anchor="la")
         img.paste(lay, (0, 0), lay)
-    tx(img, "Bron: tablejoy.app", (72, 1830), TF("Figtree", 28, 500), INK2, alpha=0.8 * kv.ease(kv.prog(u, 4.6, 5.0)))
+    tx(img, "Bron: tablejoy.app", (72, 1462), TF("Figtree", 26, 500), INK2, alpha=0.8 * kv.ease(kv.prog(u, 4.6, 5.0)))
     if u < 0.3: img = Image.blend(img, Image.new("RGB", (W, H), (255, 255, 255)), 0.9 * (1 - u / 0.3))
     return stamp(img)
 
