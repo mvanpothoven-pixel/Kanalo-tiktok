@@ -82,7 +82,12 @@ def pill(img, cx, cy, s="tablejoy.app", alpha=1.0):
 
 
 W, H, FPS = 1080, 1920, 30
-BOOM, SWITCH, END, DUR = 5.6, 12.2, 14.8, 17.4
+BOOM, SWITCH, END, DUR = 7.8, 14.4, 17.0, 19.6
+T_S2, T_SCAM, T_OH, T_WAIT = 2.8, 5.2, 5.8, 7.0     # slide 2 (names), fake message, oh no, wait
+SHOT2 = Image.open(os.path.join(kv.HERE, "assets", "tablejoy", "parool_namen.png")).convert("RGB")
+CROP2 = (0, 340, SHOT2.width, 2290)                  # photo, byline and the paragraph naming the systems
+_k = SHOT2.width / 920                               # boxes measured on a 920-px-wide view
+NAMES = [tuple(int(v * _k) for v in b) for b in [(505, 1385, 737, 1432), (37, 1443, 260, 1492), (272, 1443, 442, 1492), (504, 1443, 700, 1492)]]
 SHOT = Image.open(os.path.join(kv.HERE, "assets", "tablejoy", "parool_kop.png")).convert("RGB")
 # crop: masthead → end of the intro paragraph (source px), drop the status bar and app chrome
 CROP = (0, 200, SHOT.width, 1940)
@@ -97,8 +102,7 @@ def stamp(img):
     img.paste(lay, (0, 0), lay); return img
 
 
-def act1(t):
-    shake = np.sin(t * 55) * 10 * max(0, 1 - (t - 3.0) / 1.6) if t > 3.0 else 0.0
+def slide1(t, shake=0.0):
     img = Image.new("RGB", (W, H), (245, 245, 243))
     src = SHOT.crop(CROP); sc0 = W / src.width
     # slow push-in towards the €200 line
@@ -125,16 +129,51 @@ def act1(t):
     d.rounded_rectangle([40, H - 120, 40 + d.textlength(CONFIG["source"], font=kv.F(34, "Medium")) + 40, H - 60], 14, fill=(0, 0, 0, 150))
     d.text((60, H - 90), CONFIG["source"], font=kv.F(34, "Medium"), fill=(255, 255, 255, 230), anchor="lm")
     img.paste(lay, (0, 0), lay)
-    if t > 1.9:
-        q = kv.back(kv.prog(t, 1.9, 2.2))
-        dl.paste_rot(img, dl.SCAM, W / 2 - 20 + shake, 1430, sc=0.85 + 0.15 * q, alpha=kv.ease(kv.prog(t, 1.9, 2.1)))
-    if t > 3.0:
-        a = kv.ease(kv.prog(t, 3.0, 3.25)); zz = 0.6 + 0.4 * kv.back(kv.prog(t, 3.0, 3.35))
-        dim = Image.new("RGB", (W, H), (40, 0, 0)); img = Image.blend(img, dim, 0.72 * a)
-        emo = cb.emoji_img("😬", int(240 * zz)); img.paste(emo, (int(W / 2 - emo.width / 2 + shake), int(560 - emo.height / 2)), emo)
-        dl.rich_center(img, "Oh nee. Oh nee. Oh nee nee nee.", 760, 62, alpha=a)
-    if t > 4.6:
-        a = kv.ease(kv.prog(t, 4.6, 5.0))
+    return img
+
+
+def credit(img):
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.rounded_rectangle([40, H - 120, 40 + d.textlength(CONFIG["source"], font=kv.F(34, "Medium")) + 40, H - 60], 14, fill=(0, 0, 0, 150))
+    d.text((60, H - 90), CONFIG["source"], font=kv.F(34, "Medium"), fill=(255, 255, 255, 230), anchor="lm")
+    img.paste(lay, (0, 0), lay)
+
+
+def slide2(t, shake=0.0):
+    img = Image.new("RGB", (W, H), (245, 245, 243))
+    src = SHOT2.crop(CROP2); sc = W / src.width
+    im = src.resize((W, int(src.height * sc)), Image.LANCZOS); y0 = (H - im.height) // 2
+    img.paste(im, (int(shake), y0))
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for i, (x0, y_0, x1, y_1) in enumerate(NAMES):
+        a = kv.ease(kv.prog(t, T_S2 + 0.7 + i * 0.35, T_S2 + 0.85 + i * 0.35))
+        if a <= 0: continue
+        d.rounded_rectangle([x0 * sc - 8 + shake, y0 + (y_1 - CROP2[1]) * sc - 4, x1 * sc + 8 + shake, y0 + (y_1 - CROP2[1]) * sc + 6], 4, fill=(230, 30, 30, int(255 * a)))
+        d.rounded_rectangle([x0 * sc - 12 + shake, y0 + (y_0 - CROP2[1]) * sc - 8, x1 * sc + 12 + shake, y0 + (y_1 - CROP2[1]) * sc + 10], 16, outline=(230, 30, 30, int(255 * a)), width=7)
+    img.paste(lay, (0, 0), lay)
+    credit(img); return img
+
+
+def act1(t):
+    shake = np.sin(t * 55) * 10 * max(0, 1 - (t - T_OH) / 1.6) if t > T_OH else 0.0
+    if t < T_S2:
+        img = slide1(t, shake)
+    else:
+        p = kv.ease(kv.prog(t, T_S2, T_S2 + 0.35))
+        img = slide1(T_S2, 0) if p < 1 else None
+        two = slide2(t, shake)
+        if img is None: img = two
+        else: img.paste(two.crop((0, 0, int(W * p) or 1, H)), (int(W * (1 - p)), 0))
+    if t > T_SCAM:
+        q = kv.back(kv.prog(t, T_SCAM, T_SCAM + 0.3))
+        dl.paste_rot(img, dl.SCAM, W / 2 - 20 + shake, 470, sc=0.85 + 0.15 * q, alpha=kv.ease(kv.prog(t, T_SCAM, T_SCAM + 0.2)))
+    if t > T_OH:
+        a = kv.ease(kv.prog(t, T_OH, T_OH + 0.25)); zz = 0.6 + 0.4 * kv.back(kv.prog(t, T_OH, T_OH + 0.35))
+        img = Image.blend(img, Image.new("RGB", (W, H), (40, 0, 0)), 0.72 * a)
+        emo = cb.emoji_img("😬", int(240 * zz)); img.paste(emo, (int(W / 2 - emo.width / 2 + shake), int(900 - emo.height / 2)), emo)
+        dl.rich_center(img, "Oh nee. Oh nee. Oh nee nee nee.", 1090, 62, alpha=a)
+    if t > T_WAIT:
+        a = kv.ease(kv.prog(t, T_WAIT, T_WAIT + 0.4))
         img = Image.blend(img, Image.new("RGB", (W, H), (0, 0, 0)), 0.6 * a)
         dl.rich_center(img, "Wacht even…", H / 2 - 30, 84, alpha=a)
     return img
@@ -222,6 +261,7 @@ def ugly_recorder(total):
              (59, 1.3, -60, True)]
     out = np.zeros(int(total * SR)); at = 0.05
     for m, d, c, sq in notes:
+        d = d * (total - 0.2) / 5.85
         x = recorder_note(440 * 2 ** ((m - 69) / 12), d * 0.95, c, sq, rng)
         s0 = int(at * SR); e = min(len(out), s0 + len(x)); out[s0:e] += x[:e - s0]; at += d
     return out * 0.38
@@ -230,7 +270,8 @@ def ugly_recorder(total):
 def soundtrack(tmp, silent):
     fx = np.zeros(int(DUR * SR))
     if not silent: dl.add(fx, ugly_recorder(BOOM - 0.1), 0.0, 1.0)
-    dl.add(fx, dl.pop(), 1.9, 0.9)
+    dl.add(fx, dl.whoosh(0.35), T_S2 - 0.1, 0.6); dl.add(fx, dl.pop(), T_SCAM, 0.9)
+    for i in range(4): dl.add(fx, dl.pop(), T_S2 + 0.7 + i * 0.35, 0.6)
     dl.add(fx, dl.whoosh(0.55), BOOM - 0.55, 0.9); dl.add(fx, dl.boom(), BOOM, 0.8)
     for i in range(4): dl.add(fx, dl.pop(), BOOM + 0.9 + i * 0.8, 0.7)
     dl.add(fx, dl.boom() * 0.5, SWITCH + 0.3, 0.6)
