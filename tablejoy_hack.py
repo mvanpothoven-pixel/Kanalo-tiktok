@@ -110,33 +110,51 @@ def stamp(img):
     img.paste(lay, (0, 0), lay); return img
 
 
-SCS = (W - 2 * 90) / 1206            # screenshots: 900 px wide, centred, so nothing falls off the sides
-S1BOT, S2BOT = 2150, 2270             # stop above the site menu bar and the iPhone browser bar
-S1TOP, S2TOP = 150, 200                # source rows shown at the top of slide 1 and slide 2
-PAGE = (255, 255, 255)
+CARD_W = 880                                         # article shown as a centred card, clear of the cropped sides
+BOX1 = (0, 205, 1206, 1885)                          # slide 1: masthead → end of the intro paragraph
+BOX2 = (0, 787, 1206, 2262)                          # slide 2: lower part of the photo → end of the paragraph with the names
+CARD_CY = 880                                        # vertical centre, in the middle of the Reels safe zone
+from PIL import ImageFilter as _IF
+_cards = {}
 
 
-def shot_frame(shot, top, shake, bottom=None):
-    img = Image.new("RGB", (W, H), PAGE)
-    h_src = int(H / SCS)
-    src = shot.crop((0, top, shot.width, min(bottom or shot.height, top + h_src)))   # bottom: cut off the phone/app bars
-    im = src.resize((int(src.width * SCS), int(src.height * SCS)), Image.LANCZOS)
-    img.paste(im, (int(90 + shake), 0))
-    return img
+def card(shot, box):
+    k = (id(shot), box)
+    if k not in _cards:
+        src = shot.crop(box); sc = CARD_W / src.width
+        im = src.resize((CARD_W, int(src.height * sc)), Image.LANCZOS)
+        m = Image.new("L", im.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, im.width - 1, im.height - 1], 30, fill=255)
+        bg = shot.crop(box).resize((W, H)).filter(_IF.GaussianBlur(40))
+        bg = Image.blend(bg, Image.new("RGB", (W, H), (18, 18, 22)), 0.72)
+        sh = Image.new("L", (W, H), 0)
+        x0, y0 = (W - im.width) // 2, int(CARD_CY - im.height / 2)
+        ImageDraw.Draw(sh).rounded_rectangle([x0 + 6, y0 + 22, x0 + im.width + 6, y0 + im.height + 22], 34, fill=170)
+        bg.paste(Image.new("RGB", (W, H), (0, 0, 0)), (0, 0), sh.filter(_IF.GaussianBlur(26)))
+        _cards[k] = (bg, im, m, sc, x0, y0)
+    return _cards[k]
 
 
-def to_out(x, y, top, shake=0.0): return 90 + x * SCS + shake, (y - top) * SCS
+def card_frame(shot, box, shake):
+    bg, im, m, sc, x0, y0 = card(shot, box)
+    img = bg.copy(); img.paste(im, (int(x0 + shake), y0), m)
+    return img, sc, x0 + shake, y0
+
+
+def credit_under(img, y):
+    f = kv.F(32, "Medium"); d = ImageDraw.Draw(img); w = d.textlength(CONFIG["source"], font=f)
+    d.text((W / 2, y), CONFIG["source"], font=f, fill=(225, 225, 230), anchor="mm")
 
 
 def slide1(t, shake=0.0):
-    img = shot_frame(SHOT, S1TOP, shake, bottom=S1BOT)
+    img, sc, x0, y0 = card_frame(SHOT, BOX1, shake)
     if t > 1.0:   # red marker around the €200 line
         a = kv.ease(kv.prog(t, 1.0, 1.5))
-        x0, y0 = to_out(HL[0], HL[1], S1TOP, shake); x1, y1 = to_out(HL[2], HL[3], S1TOP, shake)
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-        d.rounded_rectangle([x0 - 16, y0 - 12, x1 + 16, y1 + 12], 34, outline=(230, 30, 30, int(255 * a)), width=11)
+        bx0, by0 = x0 + HL[0] * sc, y0 + (HL[1] - BOX1[1]) * sc
+        bx1, by1 = x0 + HL[2] * sc, y0 + (HL[3] - BOX1[1]) * sc
+        d.rounded_rectangle([bx0 - 14, by0 - 10, bx1 + 14, by1 + 10], 30, outline=(230, 30, 30, int(255 * a)), width=10)
         img.paste(lay, (0, 0), lay)
-    credit(img); return img
+    credit_under(img, y0 + card(SHOT, BOX1)[1].height + 50); return img
 
 
 def credit(img):
@@ -147,16 +165,16 @@ def credit(img):
 
 
 def slide2(t, shake=0.0):
-    img = shot_frame(SHOT2, S2TOP, shake, bottom=S2BOT)
+    img, sc, x0, y0 = card_frame(SHOT2, BOX2, shake)
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    for i, (x0, y_0, x1, y_1) in enumerate(NAMES):
+    for i, (nx0, ny0, nx1, ny1) in enumerate(NAMES):
         a = kv.ease(kv.prog(t, T_S2 + 0.7 + i * 0.35, T_S2 + 0.85 + i * 0.35))
         if a <= 0: continue
-        ax, ay = to_out(x0, y_0, S2TOP, shake); bx, by = to_out(x1, y_1, S2TOP, shake)
+        ax, ay = x0 + nx0 * sc, y0 + (ny0 - BOX2[1]) * sc; bx, by = x0 + nx1 * sc, y0 + (ny1 - BOX2[1]) * sc
         d.rounded_rectangle([ax - 7, by - 4, bx + 7, by + 5], 4, fill=(230, 30, 30, int(255 * a)))
         d.rounded_rectangle([ax - 10, ay - 7, bx + 10, by + 9], 14, outline=(230, 30, 30, int(255 * a)), width=6)
     img.paste(lay, (0, 0), lay)
-    credit(img); return img
+    credit_under(img, y0 + card(SHOT2, BOX2)[1].height + 50); return img
 
 
 def act1(t):
@@ -175,9 +193,8 @@ def act1(t):
     if t > T_OH:
         a = kv.ease(kv.prog(t, T_OH, T_OH + 0.25)); zz = 0.6 + 0.4 * kv.back(kv.prog(t, T_OH, T_OH + 0.35))
         img = Image.blend(img, Image.new("RGB", (W, H), (40, 0, 0)), 0.72 * a)
-        emo = cb.emoji_img("😬", int(240 * zz)); img.paste(emo, (int(W / 2 - emo.width / 2 + shake), int(900 - emo.height / 2)), emo)
-        dl.rich_center(img, "Oh nee. Oh nee.", 1060, 66, alpha=a)
-        dl.rich_center(img, "Oh nee nee nee.", 1150, 66, alpha=a)
+        dl.rich_center(img, "Oh nee. Oh nee.", 740, 70, alpha=a)
+        dl.rich_center(img, "Oh nee nee nee.", 835, 70, alpha=a)
     if t > T_WAIT:
         a = kv.ease(kv.prog(t, T_WAIT, T_WAIT + 0.4))
         img = Image.blend(img, Image.new("RGB", (W, H), (0, 0, 0)), 0.6 * a)
