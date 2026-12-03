@@ -9,6 +9,8 @@ Owner's standing rule (3 Dec 2026): **always keep 3 posts per day per brand sche
 | Kanalo (IPTV player app) | 7872847 | Instagram Reel + TikTok in one post; Facebook Reel as a separate post with the App Store link `https://apps.apple.com/app/id6789590971` | 10:00, 12:00, 18:00 |
 | Tablejoy (restaurant reservations) | 8342934 | Facebook Reel + Instagram Reel in one post | 10:00, 13:00, 19:00 |
 
+**Every post is a Reel** (owner, 3 Dec 2026): a vertical 9:16 MP4 video, 1080x1920. Instagram `type: REEL` with `showReelOnFeed: true`, Facebook `type: REEL`, TikTok as a video. Never a photo, carousel, story or plain text post.
+
 Keep every day up to **7 days ahead** filled. A slot counts as filled when a PENDING post exists at that time; a post with status ERROR does not count (re-post it at the next free slot, it was never published).
 
 ## Never repeat
