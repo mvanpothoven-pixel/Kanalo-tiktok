@@ -1,0 +1,233 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Tablejoy beat reels 1080x1920, 8 s, cut on a 124 BPM house beat (house3.py).
+     Six looks (green, gold, black, split, sage, paper) rotate so the profile grid doesn't look the same.
+     Hook is fully visible from frame 0 (cover). Usage: beatreels.html?r=<id>, then window.seek(t). -->
+<style>
+@font-face{font-family:O;src:url(faq/fonts/Outfit-VF.ttf)}
+@font-face{font-family:F;src:url(faq/fonts/Figtree-VF.ttf)}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:F,sans-serif}
+#root{position:absolute;inset:0;overflow:hidden}
+.ab{position:absolute}
+.hook{left:110px;right:90px;font-family:O;font-weight:700;letter-spacing:-3px;line-height:.98}
+.hook em{font-style:normal;display:inline-block;transform:skewX(-10deg)}
+.kick{left:112px;font-family:F;font-weight:800;font-size:30px;letter-spacing:8px}
+.card{background:#fff;border-radius:40px;box-shadow:0 30px 80px rgba(0,0,0,.18)}
+.row{display:flex;align-items:center;gap:24px}
+.dot{width:70px;height:70px;border-radius:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.dot svg{width:36px;height:36px}
+.t1{font-family:O;font-weight:600;font-size:46px;color:#083e2c}
+.t2{font-size:33px;color:#58685f}
+.tag{display:inline-block;border-radius:40px;padding:12px 26px;font-weight:700;font-size:30px}
+.pill{border-radius:80px;padding:30px 54px;font-family:O;font-weight:700;font-size:46px;white-space:nowrap}
+</style></head><body><div id="root"></div>
+<script>
+const B=60/124, R=document.getElementById('root');
+const G='#083e2c',GOLD='#d0a43a',CREAM='#fbf7eb',BLACK='#0d100e',SAGE='#dde7da',PAPER='#efe3cb';
+const ICON={check:'<svg viewBox="0 0 448 512"><path fill="C" d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg>'};
+const h=(html,p=R)=>{const d=document.createElement('div');d.innerHTML=html.trim();const e=d.firstChild;p.appendChild(e);return e};
+// animate in beats: s = start beat, d = duration in beats
+const A=(el,kf,s,d,e='cubic-bezier(.2,.9,.25,1.05)')=>el.animate(kf,{duration:d*B*1000,delay:s*B*1000,fill:'both',easing:e});
+const AF=(el,kf,s,d,e='cubic-bezier(.6,0,.4,1)')=>el.animate(kf,{duration:d*B*1000,delay:s*B*1000,fill:'forwards',easing:e});
+const pop=(el,s,d=.6)=>A(el,[{transform:'scale(.2)',opacity:0},{transform:'scale(1)',opacity:1}],s,d,'cubic-bezier(.3,1.6,.5,1)');
+const rise=(el,s,dy=80,d=.7)=>A(el,[{transform:`translateY(${dy}px)`,opacity:0},{transform:'none',opacity:1}],s,d);
+const slide=(el,s,dx=-200,d=.6)=>A(el,[{transform:`translateX(${dx}px)`,opacity:0},{transform:'none',opacity:1}],s,d);
+const out=(el,s,d=.35)=>AF(el,[{opacity:1},{opacity:0}],s,d,'ease-in');
+const punch=(el,s,k=1.05)=>el.animate([{transform:'scale(1)'},{transform:`scale(${k})`},{transform:'scale(1)'}],{duration:B*600,delay:s*B*1000,easing:'ease-out'});
+
+const LOOKS={
+ green:{bg:G,ink:CREAM,acc:GOLD,logo:'faq/logo_cream.png',pillBg:GOLD,pillInk:G},
+ gold:{bg:GOLD,ink:G,acc:'#fff',logo:'faq/logo.png',pillBg:G,pillInk:CREAM},
+ black:{bg:BLACK,ink:CREAM,acc:GOLD,logo:'faq/logo_cream.png',pillBg:GOLD,pillInk:BLACK},
+ split:{bg:CREAM,ink:G,acc:GOLD,logo:'faq/logo.png',pillBg:G,pillInk:CREAM},
+ sage:{bg:SAGE,ink:G,acc:'#b8892a',logo:'faq/logo.png',pillBg:G,pillInk:CREAM},
+ paper:{bg:PAPER,ink:'#1f2a24',acc:'#b8892a',logo:'faq/logo.png',pillBg:G,pillInk:CREAM},
+};
+
+function background(L,look){
+  R.style.background=L.bg;
+  if(look==='split'){const top=h(`<div class="ab" style="left:0;right:0;top:0;height:1060px;background:${G}"></div>`);
+    A(top,[{height:'1060px'},{height:'1180px'}],0,4,'ease-in-out');}
+  if(look==='gold'||look==='green'){const c=h(`<div class="ab" style="width:900px;height:900px;border-radius:50%;right:-420px;top:-260px;background:rgba(255,255,255,.08)"></div>`);
+    A(c,[{transform:'scale(1)'},{transform:'scale(1.15) translate(-60px,40px)'}],0,16,'ease-in-out');}
+  if(look==='black'){for(let i=0;i<4;i++){const l=h(`<div class="ab" style="left:0;right:0;top:${330+i*360}px;height:2px;background:rgba(208,164,58,.18)"></div>`);A(l,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],i*.5,2,'ease-out');}}
+  if(look==='paper'){h(`<div class="ab" style="inset:0;background-image:radial-gradient(rgba(0,0,0,.07) 2px,transparent 2px);background-size:34px 34px"></div>`);}
+  if(look==='sage'){const c=h(`<div class="ab" style="width:700px;height:700px;border-radius:50%;left:-300px;bottom:200px;background:rgba(8,62,44,.07)"></div>`);A(c,[{transform:'scale(1)'},{transform:'scale(1.2)'}],0,16,'ease-in-out');}
+}
+
+// hook: big and centred on the cover (frame 0), fitted to the width; moves to the top at beat 4
+function hook(L,look,r){
+  const ink=look==='split'?CREAM:L.ink, acc=look==='split'?GOLD:L.acc;
+  const lines=r.hook.map((l,i)=>i===r.hook.length-1?`<div><em style="color:${acc}">${l}</em></div>`:`<div>${l}</div>`).join('');
+  let size=look==='black'?200:190;
+  const e=h(`<div class="ab hook" style="left:100px;right:auto;top:0;font-size:${size}px;color:${ink};white-space:nowrap;${look==='black'?'text-transform:uppercase;letter-spacing:-6px':''};transform-origin:0 0">${lines}</div>`);
+  while(e.offsetWidth>880&&size>90){size-=4;e.style.fontSize=size+'px';}
+  const hh=e.offsetHeight, top0=look==='split'?Math.max(330,560-hh/2):Math.round(900-hh/2);
+  e.style.top=top0+'px';
+  const k=h(`<div class="ab kick" style="left:104px;top:${top0-60}px;color:${acc};font-size:34px">${r.kick}</div>`);
+  const bar=h(`<div class="ab" style="left:104px;top:${top0+hh+26}px;height:12px;width:260px;border-radius:6px;background:${acc};transform-origin:0 50%"></div>`);
+  A(bar,[{transform:'scaleX(.15)'},{transform:'scaleX(1)'}],.5,2.5,'ease-out');
+  [1,2,3].forEach(b=>punch(e,b,1.025));
+  const sc=Math.min(.5,170/hh), dy=330-top0;
+  AF(e,[{transform:'none'},{transform:`translateY(${dy}px) scale(${sc})`}],3.75,.5,'cubic-bezier(.7,0,.2,1)');
+  AF(k,[{transform:'none'},{transform:`translateY(${dy-6}px) scale(.8)`}],3.75,.5);
+  out(bar,3.6,.3);
+  return e;
+}
+
+function endCard(L,look,r){
+  const ebg=(look==='split'||look==='gold')?G:L.bg;
+  const wipe=h(`<div class="ab" style="inset:0;background:${ebg}"></div>`);
+  A(wipe,[{clipPath:'circle(0% at 50% 55%)'},{clipPath:'circle(150% at 50% 55%)'}],12,.7,'cubic-bezier(.6,0,.3,1)');
+  const dark=[G,BLACK].includes(ebg);
+  const logo=h(`<img class="ab" src="${dark?'faq/logo_cream.png':'faq/logo.png'}" style="left:240px;top:640px;width:600px">`);pop(logo,12.4,.8);
+  const ink=dark?CREAM:G, acc=dark?GOLD:'#b8892a';
+  const l=h(`<div class="ab" style="top:900px;width:100%;text-align:center;font-family:O;font-weight:700;font-size:84px;color:${ink};letter-spacing:-2px">More joy, <em style="font-style:normal;display:inline-block;transform:skewX(-10deg);color:${acc}">less chaos.</em></div>`);rise(l,12.9,60);
+  const p=h(`<div class="ab" style="top:1090px;width:100%;display:flex;justify-content:center"><div class="pill" style="background:${dark?GOLD:G};color:${dark?G:CREAM}">${r.cta||'3 maanden gratis · tablejoy.app'}</div></div>`);pop(p,13.6,.7);
+  punch(p.firstChild,14.6,1.06);punch(p.firstChild,15.1,1.04);
+}
+
+/* ---------- visuals (beats 4-12) ---------- */
+const VIS={
+ notif(L,v){ // iOS-like notifications stacking
+   v.items.forEach((it,i)=>{const n=h(`<div class="ab card" style="left:90px;right:90px;top:${720+i*230}px;padding:34px 38px;border-radius:44px">
+     <div class="row"><div class="dot" style="background:${G}">${ICON.check.replace('C',CREAM)}</div><div><div class="t1">${it[0]}</div><div class="t2">${it[1]}</div></div><div style="margin-left:auto;align-self:flex-start;font-size:26px;color:#9aa59f">nu</div></div></div>`);
+     A(n,[{transform:'translateY(-160px) scale(.9)',opacity:0},{transform:'none',opacity:1}],4.4+i*2,.7,'cubic-bezier(.2,1.3,.4,1)');});
+ },
+ guest(L,v){
+   const c=h(`<div class="ab card" style="left:100px;right:100px;top:700px;padding:50px">
+     <div class="row"><div style="width:120px;height:120px;border-radius:50%;background:${GOLD};display:flex;align-items:center;justify-content:center;font-family:O;font-weight:700;font-size:52px;color:${G}">${v.ini}</div>
+     <div><div class="t1" style="font-size:52px">${v.name}</div><div class="t2">${v.sub}</div></div></div>
+     <div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:40px" id="tags"></div></div>`);
+   rise(c,4.2,120);
+   const tg=c.querySelector('#tags');
+   v.tags.forEach((t,i)=>{const e=h(`<span class="tag" style="background:${t[1]};color:${t[2]||G}">${t[0]}</span>`,tg);pop(e,5.5+i*1.5);});
+ },
+ stat(L,v){
+   const s=h(`<div class="ab" style="left:0;right:0;top:${v.top||760}px;text-align:center;font-family:O;font-weight:800;font-size:${v.size||330}px;letter-spacing:-12px;color:${v.color||L.acc};line-height:1">${v.big}</div>`);
+   pop(s,4.2,.8);[6,8,10].forEach(b=>punch(s,b,1.04));
+   if(v.strike){const k=h(`<div class="ab" style="left:0;right:0;top:${(v.top||760)-150}px;text-align:center;font-family:O;font-weight:700;font-size:110px;color:${L.ink};opacity:.45"><span style="position:relative">${v.strike}<span style="position:absolute;left:-10px;right:-10px;top:52%;height:12px;background:#d9534f;transform-origin:0 50%" id="sl"></span></span></div>`);
+     rise(k,4,40);A(k.querySelector('#sl'),[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],5,.5,'ease-out');}
+   v.lines.forEach((t,i)=>{const e=h(`<div class="ab" style="left:0;right:0;top:${(v.top||760)+(v.size||330)+40+i*78}px;text-align:center;font-family:O;font-weight:600;font-size:50px;color:${L.ink}">${t}</div>`);rise(e,6+i*2,50);});
+ },
+ kds(L,v){
+   const cols=['Nieuw','Bezig','Klaar'];
+   cols.forEach((c,i)=>{const e=h(`<div class="ab" style="left:${90+i*310}px;top:690px;width:280px;height:780px;border-radius:30px;background:rgba(8,62,44,.08)"><div style="padding:24px;font-family:O;font-weight:700;font-size:34px;color:${G}">${c}</div></div>`);rise(e,4+i*.2,60);});
+   const tk=(x,y,t,s)=>h(`<div class="ab" style="left:${x}px;top:${y}px;width:250px;background:#fffdf7;border-radius:16px;padding:20px;box-shadow:0 10px 26px rgba(0,0,0,.15);font-family:'Courier New',monospace;font-size:26px;color:#222;border-top:10px solid ${s}"><b style="font-size:30px">${t[0]}</b><br>${t[1]}<br>${t[2]}</div>`);
+   v.tickets.forEach((t,i)=>{const e=tk(105,770+i*230,t,[GOLD,'#d9534f',G][i]);pop(e,4.6+i*.6);
+     AF(e,[{transform:'none'},{transform:`translateX(310px)`}],7+i*.6,.6);
+     if(i===0)AF(e,[{transform:'translateX(310px)'},{transform:'translateX(620px)'}],9.5,.6);});
+ },
+ floor(L,v){
+   const room=h(`<div class="ab card" style="left:90px;right:90px;top:690px;height:780px;background:#fff;border-radius:44px"></div>`);rise(room,4.1,100);
+   const tables=[[60,70,1],[330,70,1],[600,70,2],[60,330,2],[330,330,1],[600,330,1],[60,560,1],[330,560,2],[600,560,1]];
+   tables.forEach(([x,y,w],i)=>{const e=h(`<div class="ab" style="left:${x}px;top:${y}px;width:${w>1?240:200}px;height:${w>1?170:170}px;border-radius:${w>1?28:85}px;background:#e9efe9;border:4px solid #cfdccf;display:flex;align-items:center;justify-content:center;font-family:O;font-weight:700;font-size:40px;color:#7d8f83">${i+1}</div>`,room);
+     A(e,[{background:'#e9efe9',color:'#7d8f83',borderColor:'#cfdccf'},{background:i%3===1?GOLD:G,color:'#fff',borderColor:i%3===1?GOLD:G}],5+i*.65,.25,'steps(1,end)');});
+   const chip=h(`<div class="ab tag" style="left:130px;top:1490px;background:${G};color:${CREAM};font-size:34px;padding:16px 32px">Terras · Binnen · Bovenzaal</div>`);pop(chip,9);
+ },
+ words(L,v){
+   v.items.forEach((w,i)=>{const e=h(`<div class="ab" style="left:110px;top:${700+i*150}px;font-family:O;font-weight:700;font-size:112px;letter-spacing:-3px;color:${i===v.items.length-1?L.acc:L.ink}">${w}</div>`);slide(e,4.2+i*1.5,-260,.55);punch(e,4.2+i*1.5+.6,1.06);});
+ },
+ phone(L,v){
+   const p=h(`<div class="ab" style="left:270px;top:640px;width:540px;height:1000px;border-radius:70px;background:#111;padding:16px;box-shadow:0 40px 90px rgba(0,0,0,.35)"><div style="width:100%;height:100%;border-radius:56px;background:#f6f3ea;overflow:hidden;padding:60px 34px">
+     <div style="font-family:O;font-weight:700;font-size:30px;color:${G}">Vandaag</div>
+     <div style="margin-top:20px;border-radius:30px;background:${G};padding:30px;color:${CREAM}"><div style="font-size:24px;opacity:.7">GASTEN VANDAAG</div><div style="font-family:O;font-weight:700;font-size:96px" id="n">0</div></div>
+     <div id="list"></div></div></div>`);
+   rise(p,4,200,.8);
+   const n=p.querySelector('#n');
+   v.count.forEach((c,i)=>{const s=h(`<span class="ab" style="left:30px;top:${0}px">${c}</span>`,n.parentNode);});
+   n.parentNode.style.position='relative';n.textContent='';
+   const nums=[...p.querySelectorAll('span.ab')];nums.forEach((s,i)=>{s.style.cssText=`position:absolute;left:30px;top:58px;font-family:O;font-weight:700;font-size:96px`;A(s,[{opacity:0},{opacity:1}],4.6+i*.5,.01,'linear');if(i<nums.length-1)AF(s,[{opacity:1},{opacity:0}],4.6+(i+1)*.5,.01,'linear');});
+   n.parentNode.style.height='190px';
+   const list=p.querySelector('#list');
+   v.rows.forEach((r,i)=>{const e=h(`<div style="margin-top:20px;background:#fff;border-radius:24px;padding:22px 24px;box-shadow:0 6px 16px rgba(0,0,0,.06)"><div style="font-family:O;font-weight:600;font-size:30px;color:${G}">${r[0]}</div><div style="font-size:22px;color:#6b7a71;margin-top:4px">${r[1]}</div></div>`,list);slide(e,7+i*1.2,120,.5);});
+ },
+ chat(L,v){
+   const wrap=h(`<div class="ab" style="left:90px;right:90px;top:690px"></div>`);
+   v.msgs.forEach((m,i)=>{const me=m[0]==='me';const e=h(`<div style="display:flex;justify-content:${me?'flex-end':'flex-start'};margin-bottom:30px"><div style="max-width:760px;background:${me?G:'#fff'};color:${me?CREAM:'#1f2a24'};border-radius:40px;${me?'border-bottom-right-radius:10px':'border-bottom-left-radius:10px'};padding:30px 38px;font-size:40px;line-height:1.3;box-shadow:0 12px 30px rgba(0,0,0,.10)">${m[1]}<div style="font-size:24px;opacity:.6;text-align:right;margin-top:6px">${m[2]}</div></div></div>`,wrap);
+     A(e,[{transform:`translateY(40px) scale(.85)`,opacity:0},{transform:'none',opacity:1}],4.4+i*1.9,.5,'cubic-bezier(.2,1.4,.4,1)');});
+ },
+ progress(L,v){
+   const c=h(`<div class="ab card" style="left:100px;right:100px;top:720px;padding:50px;background:${CREAM}">
+     <div class="t1" style="font-size:44px">Overzetten naar Tablejoy</div>
+     <div style="margin-top:34px;height:34px;border-radius:17px;background:#e3e0d4;overflow:hidden"><div id="bar" style="height:100%;width:100%;background:${GOLD};transform-origin:0 50%"></div></div>
+     <div id="pct" style="margin-top:16px;font-family:O;font-weight:700;font-size:40px;color:${G}"></div><div id="chk"></div></div>`);
+   rise(c,4,100);
+   A(c.querySelector('#bar'),[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],4.6,6,'cubic-bezier(.4,0,.2,1)');
+   const pc=c.querySelector('#pct');[0,25,50,75,100].forEach((p,i,a)=>{const s=h(`<span style="position:absolute">${p}%${p===100?' · klaar':''}</span>`,pc);A(s,[{opacity:0},{opacity:1}],4.6+i*1.5,.01,'linear');if(i<a.length-1)AF(s,[{opacity:1},{opacity:0}],4.6+(i+1)*1.5,.01,'linear');});
+   pc.style.position='relative';pc.style.height='50px';
+   const ck=c.querySelector('#chk');
+   v.items.forEach((t,i)=>{const e=h(`<div class="row" style="margin-top:26px"><div class="dot" style="width:60px;height:60px;background:${G}">${ICON.check.replace('C',CREAM)}</div><div class="t1" style="font-size:40px">${t}</div></div>`,ck);pop(e,6+i*2);});
+ },
+ widget(L,v){
+   const c=h(`<div class="ab card" style="left:130px;right:130px;top:700px;padding:48px;background:#fff">
+     <div style="font-family:O;font-weight:700;font-size:40px;color:${G}">${v.name}</div>
+     <div style="display:flex;gap:16px;margin-top:30px">${['2 pers.','Za 14 dec','19:30'].map(x=>`<div style="flex:1;border:3px solid #e6e1d3;border-radius:20px;padding:20px;text-align:center;font-size:30px;font-weight:700;color:${G}">${x}</div>`).join('')}</div>
+     <div id="btn" style="position:relative;margin-top:34px;height:110px;border-radius:24px;background:${G}"></div></div>`);
+   rise(c,4,120);
+   const btn=c.querySelector('#btn');
+   v.labels.forEach((t,i,a)=>{const s=h(`<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:O;font-weight:700;font-size:44px;color:${CREAM}">${t}</div>`,btn);
+     A(s,[{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],4.6+i*1.6,.3);if(i<a.length-1)AF(s,[{opacity:1},{opacity:0}],4.6+(i+1)*1.6-.12,.1);});
+   const chip=h(`<div class="ab tag" style="left:0;right:0;margin:auto;width:max-content;top:1240px;background:${GOLD};color:${G};font-size:44px;padding:20px 44px">🌍 ${v.chip}</div>`);pop(chip,8.5);
+ },
+ tabs(L,v){
+   const c=h(`<div class="ab card" style="left:90px;right:90px;top:700px;padding:40px;background:#fff">
+     <div style="display:flex;gap:14px" id="tb">${v.venues.map(x=>`<div style="flex:1;padding:18px;border-radius:18px;text-align:center;font-weight:700;font-size:28px;background:#eee9dc;color:${G}">${x}</div>`).join('')}</div>
+     <div id="pane" style="position:relative;height:520px;margin-top:30px"></div></div>`);
+   rise(c,4,120);
+   const tabs=[...c.querySelectorAll('#tb div')], pane=c.querySelector('#pane');
+   v.venues.forEach((x,i)=>{const s=4.8+i*2.2;
+     A(tabs[i],[{background:'#eee9dc',color:G},{background:G,color:CREAM}],s,.01,'linear');if(i<2)AF(tabs[i],[{background:G,color:CREAM},{background:'#eee9dc',color:G}],s+2.2,.01,'linear');
+     const p=h(`<div style="position:absolute;inset:0">${[['Reserveringen',v.stats[i][0]],['Online bestellingen',v.stats[i][1]],['Bezetting',v.stats[i][2]]].map(r=>`<div style="display:flex;justify-content:space-between;padding:34px 10px;border-bottom:2px solid #eee;font-size:38px;color:#3b4a42"><span>${r[0]}</span><b style="font-family:O;color:${G}">${r[1]}</b></div>`).join('')}</div>`,pane);
+     A(p,[{opacity:0,transform:'translateX(80px)'},{opacity:1,transform:'none'}],s,.4);if(i<2)AF(p,[{opacity:1},{opacity:0}],s+2.2,.15);});
+ },
+ search(L,v){
+   const bar=h(`<div class="ab card" style="left:90px;right:90px;top:690px;height:130px;border-radius:65px;display:flex;align-items:center;padding:0 50px;font-size:42px;color:#333"><span style="margin-right:24px;font-size:44px">🔎</span><span id="q" style="white-space:nowrap;overflow:hidden;display:inline-block">${v.q}</span></div>`);
+   rise(bar,4,80);
+   A(bar.querySelector('#q'),[{width:'0px'},{width:'640px'}],4.6,2.4,`steps(${v.q.length},end)`);
+   const r=h(`<div class="ab card" style="left:90px;right:90px;top:880px;padding:44px">
+     <div class="t1" style="font-size:48px">${v.name}</div><div class="t2" style="margin-top:8px">★★★★★ · Restaurant · ${v.where}</div>
+     <div style="display:flex;gap:16px;margin-top:30px"><div style="flex:1;border:3px solid #ddd;border-radius:40px;padding:20px;text-align:center;font-size:30px;font-weight:700;color:#555">Route</div><div style="flex:1;border:3px solid #ddd;border-radius:40px;padding:20px;text-align:center;font-size:30px;font-weight:700;color:#555">Bellen</div><div id="res" style="flex:1.4;border-radius:40px;padding:20px;text-align:center;font-size:30px;font-weight:800;background:${G};color:${CREAM}">Tafel reserveren</div></div></div>`);
+   rise(r,7.4,100);
+   const res=r.querySelector('#res');punch(res,9,1.12);punch(res,10,1.08);
+   const ok=h(`<div class="ab tag" style="left:0;right:0;margin:auto;width:max-content;top:1310px;background:${GOLD};color:${G};font-size:42px;padding:20px 40px">✓ Geboekt via Tablejoy</div>`);pop(ok,10.3);
+ },
+ gift(L,v){
+   const c=h(`<div class="ab" style="left:150px;top:720px;width:780px;height:470px;border-radius:40px;background:linear-gradient(135deg,${G},#0f5a40);box-shadow:0 40px 90px rgba(0,0,0,.3);padding:56px;color:${CREAM}">
+     <div style="font-size:30px;letter-spacing:6px;font-weight:800;color:${GOLD}">CADEAUBON</div>
+     <div style="font-family:O;font-weight:700;font-size:150px;line-height:1.1;margin-top:20px">€ 50</div>
+     <div style="font-size:36px;opacity:.85">${v.line}</div></div>`);
+   A(c,[{transform:'perspective(1200px) rotateY(-90deg) scale(.8)',opacity:0},{transform:'perspective(1200px) rotateY(0) scale(1)',opacity:1}],4.2,.9,'cubic-bezier(.2,1,.3,1)');
+   punch(c,6,1.04);punch(c,8,1.04);
+   v.lines.forEach((t,i)=>{const e=h(`<div class="ab row" style="left:160px;top:${1260+i*100}px"><div class="dot" style="width:60px;height:60px;background:${G}">${ICON.check.replace('C',CREAM)}</div><div class="t1" style="font-size:42px">${t}</div></div>`);slide(e,6.5+i*1.6);});
+ },
+};
+
+const REELS={
+ bevestigen:{look:'sage',kick:'AUTOMATISCH',hook:['Nooit meer','zelf bellen.'],vis:['notif',{items:[['Reservering bevestigd','Sanne · 4 personen · za 19:00'],['Herinnering verstuurd','Morgen om 19:00, tot dan!'],['In jouw huisstijl','Met je eigen logo en kleuren']]}]},
+ 'gasten-crm':{look:'gold',kick:'GASTEN',hook:['Weet wie er','binnenkomt.'],vis:['guest',{ini:'CS',name:'Camille Smit',sub:'12e bezoek · vaste gast',tags:[['Notenallergie','#fde3e1','#a33'],['Vaste tafel 7','#e6efe8'],['Jarig op 14 dec','#fbf0d6'],['Houdt van rosé','#efe9f7','#5b4a7a']]}]},
+ gratis:{look:'black',kick:'ONLINE RESERVEREN',hook:['Online','reserveren?','Gratis.'],size:140,small:.42,cta:'Gratis starten · tablejoy.app',vis:['stat',{big:'€ 0',top:780,lines:['Tot 75 reserveringen per maand','Geen betaalgegevens nodig','Bevestigingsmails inbegrepen']}]},
+ bonnenrol:{look:'paper',kick:'KEUKENSCHERM',hook:['Weg met de','bonnenrol.'],vis:['kds',{tickets:[['Tafel 4','2× risotto','1× tartaar'],['Afhalen #18','3× sushi','1× edamame'],['Tafel 9','4× burger','2× friet']]}]},
+ plattegrond:{look:'split',kick:'PLATTEGROND',hook:['Je hele zaal','op één scherm.'],size:118,vis:['floor',{}]},
+ bestellen:{look:'gold',kick:'ONLINE BESTELLEN',hook:['Zonder','commissie.'],vis:['stat',{strike:'% commissie',big:'€ 0,35',size:250,top:860,color:G,lines:['per bestelling, vast bedrag','via je eigen site']}]},
+ 'een-dashboard':{look:'green',kick:'ALLES IN ÉÉN',hook:['Van reserveren','tot afrekenen.'],size:116,vis:['words',{items:['Reserveren.','Bestellen.','Keuken.','Kassa.','Eén systeem.']}]},
+ 'host-app':{look:'split',kick:'HOST-APP',hook:['Je avond in','je broekzak.'],vis:['phone',{count:['12','27','42'],rows:[['13:00 · Camille Smit','4 pers. · notenallergie'],['19:00 · Familie de Vries','6 pers. · terras'],['19:30 · Bram & Olivia','2 pers. · verjaardag']]}]},
+ 'no-shows':{look:'black',kick:'AANBETALING',hook:['Minder','no-shows.'],vis:['notif',{items:[['Aanbetaling ontvangen','€ 10 p.p. · tafel 6'],['Herinnering verstuurd','Morgen 19:00 · 4 personen'],['Zaterdag: vol','Geen lege tafels']]}]},
+ cadeaubon:{look:'paper',kick:'DECEMBER',hook:['Een diner','cadeau?'],vis:['gift',{line:'Diner voor twee',lines:['Online te koop op je eigen site','Op tijd voor de feestdagen']}]},
+ team:{look:'sage',kick:'SUPPORT',hook:['Hulp van mensen','die je kent.'],size:116,vis:['chat',{msgs:[['them','Hoi! Hoe zet ik ons terras open voor reserveringen?','20:14'],['me','Goeie vraag! Ik zet het even voor je klaar 👋','20:16'],['them','Top, staat al live. Dank jullie!','20:21']]}]},
+ overstappen:{look:'green',kick:'OVERSTAPPEN',hook:['Overstappen?','Wij regelen het.'],size:112,vis:['progress',{items:['Reserveringen overgezet','Gasten overgezet','Live in een middag']}]},
+ talen:{look:'black',kick:'INTERNATIONAAL',hook:['Je widget in','5 talen.'],vis:['widget',{name:'Tafel reserveren',labels:['Reserveer een tafel','Book a table','Reserveer een tafel','Book a table'],chip:'1 widget · 5 talen'}]},
+ 'meer-zaken':{look:'split',kick:'PRO',hook:['Meer dan één','zaak?'],vis:['tabs',{venues:['Zaak 1','Zaak 2','Zaak 3'],stats:[['48','23','86%'],['31','40','72%'],['57','12','91%']]}]},
+ 'een-menukaart':{look:'gold',kick:'ÉÉN KAART',hook:['Eén menukaart.','Overal.'],size:118,vis:['words',{items:['Reserveren','Bestellen','Keukenscherm','Kassa','Zelfde kaart.']}]},
+ '3-maanden':{look:'green',kick:'PROBEER HET',hook:['Probeer','Tablejoy.'],vis:['stat',{big:'3',size:520,top:620,lines:['maanden gratis','reserveren · bestellen · keukenscherm']}]},
+ google:{look:'sage',kick:'GOOGLE',hook:['Boeken vanuit','Google.'],vis:['search',{q:'restaurant bij mij in de buurt',name:'Bistro de Haven',where:'0,4 km'}]},
+};
+
+const id=new URLSearchParams(location.search).get('r')||'bevestigen';
+const r=REELS[id], L=LOOKS[r.look];
+background(L,r.look); hook(L,r.look,r); VIS[r.vis[0]](L,r.vis[1]); endCard(L,r.look,r);
+document.getAnimations().forEach(a=>a.pause());
+window.seek=t=>{document.getAnimations().forEach(a=>{a.currentTime=t*1000})};
+window.ready=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=r))));
+seek(0);
+</script></body></html>
