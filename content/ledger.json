@@ -1,0 +1,401 @@
+{
+ "about": "Every post that is published or scheduled, per brand. A new post must not repeat a topic or hook in this file, in any language.",
+ "posts": [
+  {
+   "brand": "kanalo",
+   "date": "2026-12-03T12",
+   "lang": "es",
+   "topic": "dog-skips-ads",
+   "hook": "Hasta mi perro sabe saltarse los anuncios",
+   "file": null,
+   "note": "scheduled by an earlier session"
+  },
+  {
+   "brand": "kanalo",
+   "date": "2026-12-03T18",
+   "lang": "it",
+   "topic": "dad-1000-channels",
+   "hook": "Ogni papà che scorre 1.000 canali",
+   "file": null,
+   "note": "scheduled by an earlier session"
+  },
+  {
+   "brand": "kanalo",
+   "date": "2026-12-03T21",
+   "lang": "nl",
+   "topic": "stop-ads",
+   "hook": "STOP met reclame in je IPTV-app!",
+   "file": "videos/dec/2026-12-03_21_nl-stop-ads.mp4",
+   "note": ""
+  },
+  {
+   "brand": "kanalo",
+   "date": "2026-12-04T10",
+   "lang": "en",
+   "topic": "still-paying",
+   "hook": "Still paying for an IPTV app full of ads?",
+   "file": "videos/dec/2026-12-04_10_en-still-paying.mp4",
+   "note": ""
+  },
+  {
+   "brand": "kanalo",
+   "date": "2026-12-04T12",
+   "lang": "nl",
+   "topic": "dance-after-deleting",
+   "hook": "Ik na het verwijderen van mijn IPTV-app vol reclame",
+   "file": null,
+   "note": "scheduled by an earlier session"
+  },
+  {
+   "brand": "kanalo",
+   "date": "2026-12-04T18",
+   "lang": "fr",
+   "topic": "waiting-for-guide",
+   "hook": "Moi qui attends que le guide TV charge",
+   "file": null,
+   "note": "scheduled by an earlier session"
+  },
+  {
+   "brand": "kanalo",
+   "date": "2026-12-05T10",
+   "lang": "de",
+   "topic": "privacy-login",
+   "hook": "Wo liegt eigentlich dein IPTV-Passwort?",
+   "file": "videos/dec/2026-12-05_10_de-privacy-login.mp4",
+   "note": ""
+  },
+  {
+   "brand": "kanalo",
+   "date": "2026-12-05T12",
+   "lang": "de",
+   "topic": "breakup-4th-ad",
+   "hook": "Nach der 4. Werbung war Schluss",
+   "file": null,
+   "note": "scheduled by an earlier session"
+  },
+  {
+   "brand": "kanalo",
+   "date": "2026-12-05T18",
+   "lang": "en",
+   "topic": "ad-at-the-moment",
+   "hook": "When the ad hits at THE moment",
+   "file": null,
+   "note": "scheduled by an earlier session"
+  },
+  {
+   "brand": "kanalo",
+   "date": "2026-12-06T10",
+   "lang": "nl",
+   "topic": "pip-whatsapp",
+   "hook": "Appen én de wedstrijd blijven zien?",
+   "file": "videos/dec/2026-12-06_10_nl-pip-whatsapp.mp4",
+   "note": ""
+  },
+  {
+   "brand": "kanalo",
+   "date": "2026-12-06T12",
+   "lang": "es",
+   "topic": "typing-xtream-login",
+   "hook": "Todo el que ha escrito su login Xtream letra a letra",
+   "file": null,
+   "note": "scheduled by an earlier session"
+  },
+  {
+   "brand": "kanalo",
+   "date": "2026-12-06T18",
+   "lang": "de",
+   "topic": "dog-smarter-than-app",
+   "hook": "Sogar mein Hund ist schlauer als meine alte IPTV-App",
+   "file": null,
+   "note": "scheduled by an earlier session"
+  },
+  {
+   "brand": "kanalo",
+   "date": "2026-12-07T10",
+   "lang": "it",
+   "topic": "continue-watching",
+   "hook": "Riprendi da dove eri rimasto",
+   "file": "videos/dec/2026-12-07_10_it-continue-watching.mp4",
+   "note": ""
+  },
+  {
+   "brand": "kanalo",
+   "date": "2026-12-07T12",
+   "lang": "en",
+   "topic": "movie-night-ads",
+   "hook": "Movie night with an IPTV app full of ads",
+   "file": null,
+   "note": "scheduled by an earlier session"
+  },
+  {
+   "brand": "kanalo",
+   "date": "2026-12-07T18",
+   "lang": "it",
+   "topic": "dance-after-deleting",
+   "hook": "Io dopo aver cancellato l'app IPTV piena di pubblicità",
+   "file": null,
+   "note": "scheduled by an earlier session"
+  },
+  {
+   "brand": "kanalo",
+   "date": "2026-12-08T10",
+   "lang": "en",
+   "topic": "pro-price",
+   "hook": "What does Kanalo Pro actually cost?",
+   "file": "videos/dec/2026-12-08_10_en-pro-price.mp4",
+   "note": ""
+  },
+  {
+   "brand": "kanalo",
+   "date": "2026-12-08T12",
+   "lang": "fr",
+   "topic": "pov-no-ads",
+   "hook": "POV : enfin un lecteur IPTV sans pub",
+   "file": null,
+   "note": "scheduled by an earlier session"
+  },
+  {
+   "brand": "kanalo",
+   "date": "2026-12-08T18",
+   "lang": "nl",
+   "topic": "breakup-4th-ad",
+   "hook": "Na de 4e reclame was het klaar",
+   "file": null,
+   "note": "scheduled by an earlier session"
+  },
+  {
+   "brand": "kanalo",
+   "date": "2026-12-09T10",
+   "lang": "es",
+   "topic": "72-a-year",
+   "hook": "¿72 € al año por un reproductor IPTV?!",
+   "file": "videos/dec/2026-12-09_10_es-72-a-year.mp4",
+   "note": ""
+  },
+  {
+   "brand": "kanalo",
+   "date": "2026-12-09T12",
+   "lang": "en",
+   "topic": "empty-guide",
+   "hook": "TV guide says 'No information'?",
+   "file": "videos/dec/2026-12-09_12_en-empty-guide.mp4",
+   "note": ""
+  },
+  {
+   "brand": "kanalo",
+   "date": "2026-12-09T18",
+   "lang": "fr",
+   "topic": "airplay",
+   "hook": "Ta chaîne sur la grande télé ?",
+   "file": "videos/dec/2026-12-09_18_fr-airplay.mp4",
+   "note": ""
+  },
+  {
+   "brand": "tablejoy",
+   "date": "2026-12-02",
+   "lang": "nl",
+   "topic": "hack-news-reaction",
+   "hook": "Hack bij reserveringssystemen (Parool) → Je gasten verdienen beter",
+   "file": null,
+   "note": "posted by hand by the owner"
+  },
+  {
+   "brand": "tablejoy",
+   "date": "2026-12-03T13",
+   "lang": "nl",
+   "topic": "wachtlijst",
+   "hook": "Afzegging? Tafel meteen weer vol",
+   "file": null,
+   "note": "scheduled by an earlier session (13:00 on 3 Dec is the re-post of the failed 10:00)"
+  },
+  {
+   "brand": "tablejoy",
+   "date": "2026-12-03T19",
+   "lang": "nl",
+   "topic": "huisstijl",
+   "hook": "Je widget in jouw huisstijl",
+   "file": "videos/tablejoy/tablejoy_huisstijl.mp4",
+   "note": ""
+  },
+  {
+   "brand": "tablejoy",
+   "date": "2026-12-04T10",
+   "lang": "nl",
+   "topic": "events-aanbetaling",
+   "hook": "Verkoop je proeverij vooraf",
+   "file": null,
+   "note": "scheduled by an earlier session (13:00 on 3 Dec is the re-post of the failed 10:00)"
+  },
+  {
+   "brand": "tablejoy",
+   "date": "2026-12-04T13",
+   "lang": "nl",
+   "topic": "url-live",
+   "hook": "Van een URL naar een live widget",
+   "file": "videos/tablejoy/tablejoy_url-live.mp4",
+   "note": ""
+  },
+  {
+   "brand": "tablejoy",
+   "date": "2026-12-04T19",
+   "lang": "nl",
+   "topic": "geen-telefoon",
+   "hook": "Geen telefoon tijdens de service",
+   "file": "videos/tablejoy/tablejoy_geen-telefoon.mp4",
+   "note": ""
+  },
+  {
+   "brand": "tablejoy",
+   "date": "2026-12-05T10",
+   "lang": "nl",
+   "topic": "bevestigingen",
+   "hook": "Nooit meer zelf bellen om te bevestigen",
+   "file": null,
+   "note": "scheduled by an earlier session (13:00 on 3 Dec is the re-post of the failed 10:00)"
+  },
+  {
+   "brand": "tablejoy",
+   "date": "2026-12-05T13",
+   "lang": "nl",
+   "topic": "gasten-crm",
+   "hook": "Weet wie er binnenkomt",
+   "file": "videos/tablejoy/tablejoy_gasten-crm.mp4",
+   "note": ""
+  },
+  {
+   "brand": "tablejoy",
+   "date": "2026-12-05T19",
+   "lang": "nl",
+   "topic": "gratis",
+   "hook": "Gratis online reserveren",
+   "file": "videos/tablejoy/tablejoy_gratis.mp4",
+   "note": ""
+  },
+  {
+   "brand": "tablejoy",
+   "date": "2026-12-06T10",
+   "lang": "nl",
+   "topic": "keukenscherm",
+   "hook": "Weg met de bonnenrol",
+   "file": null,
+   "note": "scheduled by an earlier session (13:00 on 3 Dec is the re-post of the failed 10:00)"
+  },
+  {
+   "brand": "tablejoy",
+   "date": "2026-12-06T13",
+   "lang": "nl",
+   "topic": "plattegrond",
+   "hook": "Je zaal op één scherm",
+   "file": "videos/tablejoy/tablejoy_plattegrond.mp4",
+   "note": ""
+  },
+  {
+   "brand": "tablejoy",
+   "date": "2026-12-06T19",
+   "lang": "nl",
+   "topic": "bestellen",
+   "hook": "Online bestellen zonder commissie",
+   "file": "videos/tablejoy/tablejoy_bestellen.mp4",
+   "note": ""
+  },
+  {
+   "brand": "tablejoy",
+   "date": "2026-12-07T10",
+   "lang": "nl",
+   "topic": "alles-in-een",
+   "hook": "Van reserveren tot afrekenen",
+   "file": null,
+   "note": "scheduled by an earlier session (13:00 on 3 Dec is the re-post of the failed 10:00)"
+  },
+  {
+   "brand": "tablejoy",
+   "date": "2026-12-07T13",
+   "lang": "nl",
+   "topic": "host-app",
+   "hook": "De Tablejoy Host-app",
+   "file": "videos/tablejoy/tablejoy_host-app.mp4",
+   "note": ""
+  },
+  {
+   "brand": "tablejoy",
+   "date": "2026-12-07T19",
+   "lang": "nl",
+   "topic": "no-shows",
+   "hook": "Minder no-shows",
+   "file": "videos/tablejoy/tablejoy_no-shows.mp4",
+   "note": ""
+  },
+  {
+   "brand": "tablejoy",
+   "date": "2026-12-08T10",
+   "lang": "nl",
+   "topic": "cadeaubonnen",
+   "hook": "Verkoop cadeaubonnen online",
+   "file": null,
+   "note": "scheduled by an earlier session (13:00 on 3 Dec is the re-post of the failed 10:00)"
+  },
+  {
+   "brand": "tablejoy",
+   "date": "2026-12-08T13",
+   "lang": "nl",
+   "topic": "team",
+   "hook": "Hulp van mensen die je kent",
+   "file": "videos/tablejoy/tablejoy_team.mp4",
+   "note": ""
+  },
+  {
+   "brand": "tablejoy",
+   "date": "2026-12-08T19",
+   "lang": "nl",
+   "topic": "overstappen",
+   "hook": "Overstappen naar Tablejoy",
+   "file": "videos/tablejoy/tablejoy_overstappen.mp4",
+   "note": ""
+  },
+  {
+   "brand": "tablejoy",
+   "date": "2026-12-09T10",
+   "lang": "nl",
+   "topic": "vijf-talen",
+   "hook": "Je reserveringswidget in 5 talen",
+   "file": null,
+   "note": "scheduled by an earlier session (13:00 on 3 Dec is the re-post of the failed 10:00)"
+  },
+  {
+   "brand": "tablejoy",
+   "date": "2026-12-09T13",
+   "lang": "nl",
+   "topic": "meer-zaken",
+   "hook": "Meer dan één zaak",
+   "file": "videos/tablejoy/tablejoy_meer-zaken.mp4",
+   "note": ""
+  },
+  {
+   "brand": "tablejoy",
+   "date": "2026-12-09T19",
+   "lang": "nl",
+   "topic": "een-systeem",
+   "hook": "Eén systeem voor je hele zaak",
+   "file": "videos/tablejoy/tablejoy_een-systeem.mp4",
+   "note": ""
+  },
+  {
+   "brand": "tablejoy",
+   "date": "2026-12-10T10",
+   "lang": "nl",
+   "topic": "30-dagen-gratis",
+   "hook": "Probeer Tablejoy 30 dagen gratis",
+   "file": null,
+   "note": "scheduled by an earlier session (13:00 on 3 Dec is the re-post of the failed 10:00)"
+  },
+  {
+   "brand": "tablejoy",
+   "date": "2026-12-11T10",
+   "lang": "nl",
+   "topic": "google-reserveren",
+   "hook": "Laat gasten boeken vanuit Google",
+   "file": null,
+   "note": "scheduled by an earlier session (13:00 on 3 Dec is the re-post of the failed 10:00)"
+  }
+ ]
+}

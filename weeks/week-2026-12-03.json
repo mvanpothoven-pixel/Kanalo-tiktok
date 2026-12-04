@@ -1,0 +1,658 @@
+{
+ "videos": [
+  {
+   "id": "2026-12-03_21_nl-stop-ads",
+   "publish": "2026-12-03T21:00:00",
+   "lang": "nl",
+   "style": "hard",
+   "tpl": "HD",
+   "seed": 301,
+   "title": "STOP met reclame in je IPTV-app! 🛑",
+   "caption": "STOP met reclame in je IPTV-app 🛑 Je playlist (M3U of Xtream) werkt in elke speler. Kanalo: gratis, zonder reclame, zonder account. #iptv #iptvnederland #appletv #iptvplayer #techtok",
+   "scenes": [
+    {
+     "type": "s_phone",
+     "dur": 2.6,
+     "instant": true,
+     "red": true,
+     "asset": "as_movies",
+     "lines": [
+      "STOP met reclame",
+      "in je",
+      "*IPTV-app!*"
+     ],
+     "size": 82,
+     "tint": [
+      150,
+      40,
+      120
+     ],
+     "scroll": 0.3
+    },
+    {
+     "type": "s_device",
+     "dur": 2.6,
+     "asset": "atv_movies",
+     "lines": [
+      "Je playlist werkt",
+      "*in elke speler.*"
+     ],
+     "label": "APPLE TV  ·  FILMS",
+     "tint": [
+      45,
+      45,
+      170
+     ],
+     "z1": 1.12,
+     "fx": 0.5
+    },
+    {
+     "type": "s_photo",
+     "dur": 2.6,
+     "lines": [
+      "Gewoon *kijken.*"
+     ],
+     "sub": "Zonder reclame tussendoor."
+    },
+    {
+     "type": "s_end",
+     "dur": 2.4,
+     "lines": [
+      "Gratis in de",
+      "*App Store.*"
+     ],
+     "a": "Kanalo · iPhone · iPad · Apple TV"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04_10_en-still-paying",
+   "publish": "2026-12-04T10:00:00",
+   "lang": "en",
+   "style": "hard",
+   "tpl": "HA",
+   "seed": 302,
+   "title": "Still paying for an IPTV app full of ads? 👀",
+   "caption": "Still paying for an IPTV app full of ads? 👀 Once you watch without, there's no going back. Kanalo: free, no ads, for iPhone, iPad & Apple TV. #iptv #iptvusa #appletv #iptvplayer #techtok",
+   "scenes": [
+    {
+     "type": "s_device",
+     "dur": 2.6,
+     "instant": true,
+     "red": true,
+     "asset": "atv_movies",
+     "lines": [
+      "STILL paying",
+      "for an IPTV app",
+      "*full of ads?*"
+     ],
+     "size": 92,
+     "label": "APPLE TV  ·  MOVIES",
+     "tint": [
+      150,
+      40,
+      120
+     ],
+     "z1": 1.08,
+     "fx": 0.5
+    },
+    {
+     "type": "s_photo",
+     "dur": 2.6,
+     "lines": [
+      "Just *watch.*"
+     ],
+     "sub": "No ads in between."
+    },
+    {
+     "type": "s_device",
+     "dur": 2.6,
+     "asset": "atv_gids",
+     "lines": [
+      "A guide that",
+      "*just loads.*"
+     ],
+     "label": "APPLE TV  ·  TV GUIDE",
+     "tint": [
+      45,
+      45,
+      170
+     ],
+     "z1": 1.12,
+     "fx": 0.5
+    },
+    {
+     "type": "s_end",
+     "dur": 2.4,
+     "lines": [
+      "Free on the",
+      "*App Store.*"
+     ],
+     "a": "Kanalo · iPhone · iPad · Apple TV"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-05_10_de-stop-ads",
+   "publish": "2026-12-05T10:00:00",
+   "lang": "de",
+   "style": "hard",
+   "tpl": "HD",
+   "seed": 303,
+   "title": "Schluss mit Werbung in deiner IPTV-App! 🛑",
+   "caption": "Schluss mit Werbung in deiner IPTV-App 🛑 Deine Playlist (M3U oder Xtream) läuft in jedem Player. Kanalo: kostenlos, ohne Werbung, ohne Konto. #iptv #iptvdeutschland #appletv #iptvplayer #technik",
+   "scenes": [
+    {
+     "type": "s_phone",
+     "dur": 2.6,
+     "instant": true,
+     "red": true,
+     "asset": "as_movies",
+     "lines": [
+      "SCHLUSS mit",
+      "Werbung in deiner",
+      "*IPTV-App!*"
+     ],
+     "size": 82,
+     "tint": [
+      150,
+      40,
+      120
+     ],
+     "scroll": 0.3
+    },
+    {
+     "type": "s_device",
+     "dur": 2.6,
+     "asset": "atv_movies",
+     "lines": [
+      "Deine Playlist läuft",
+      "*in jedem Player.*"
+     ],
+     "label": "APPLE TV  ·  FILME",
+     "tint": [
+      45,
+      45,
+      170
+     ],
+     "z1": 1.12,
+     "fx": 0.5
+    },
+    {
+     "type": "s_photo",
+     "dur": 2.6,
+     "lines": [
+      "Einfach *schauen.*"
+     ],
+     "sub": "Ohne Werbung dazwischen."
+    },
+    {
+     "type": "s_end",
+     "dur": 2.4,
+     "lines": [
+      "Gratis im",
+      "*App Store.*"
+     ],
+     "a": "Kanalo · iPhone · iPad · Apple TV"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-06_10_nl-still-paying",
+   "publish": "2026-12-06T10:00:00",
+   "lang": "nl",
+   "style": "hard",
+   "tpl": "HA",
+   "seed": 304,
+   "title": "Betaal je nog voor een IPTV-app vol reclame? 👀",
+   "caption": "Betaal je nog voor een IPTV-app vol reclame? 👀 Wie eenmaal zonder kijkt, wil niet meer terug. Kanalo: gratis, zonder reclame, voor iPhone, iPad & Apple TV. #iptv #iptvnederland #appletv #iptvplayer #techtok",
+   "scenes": [
+    {
+     "type": "s_device",
+     "dur": 2.6,
+     "instant": true,
+     "red": true,
+     "asset": "atv_movies",
+     "lines": [
+      "Betaal je NOG",
+      "voor een IPTV-app",
+      "*vol reclame?*"
+     ],
+     "size": 92,
+     "label": "APPLE TV  ·  FILMS",
+     "tint": [
+      150,
+      40,
+      120
+     ],
+     "z1": 1.08,
+     "fx": 0.5
+    },
+    {
+     "type": "s_photo",
+     "dur": 2.6,
+     "lines": [
+      "Gewoon *kijken.*"
+     ],
+     "sub": "Zonder reclame tussendoor."
+    },
+    {
+     "type": "s_device",
+     "dur": 2.6,
+     "asset": "atv_gids",
+     "lines": [
+      "Een gids die",
+      "*gewoon laadt.*"
+     ],
+     "label": "APPLE TV  ·  TV-GIDS",
+     "tint": [
+      45,
+      45,
+      170
+     ],
+     "z1": 1.12,
+     "fx": 0.5
+    },
+    {
+     "type": "s_end",
+     "dur": 2.4,
+     "lines": [
+      "Gratis in de",
+      "*App Store.*"
+     ],
+     "a": "Kanalo · iPhone · iPad · Apple TV"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-07_10_it-stop-ads",
+   "publish": "2026-12-07T10:00:00",
+   "lang": "it",
+   "style": "hard",
+   "tpl": "HD",
+   "seed": 305,
+   "title": "Basta pubblicità nella tua app IPTV! 🛑",
+   "caption": "Basta pubblicità nella tua app IPTV 🛑 La tua playlist (M3U o Xtream) funziona in ogni player. Kanalo: gratis, senza pubblicità, senza account. #iptv #iptvitalia #appletv #iptvplayer #trucchi",
+   "scenes": [
+    {
+     "type": "s_phone",
+     "dur": 2.6,
+     "instant": true,
+     "red": true,
+     "asset": "as_movies",
+     "lines": [
+      "BASTA pubblicità",
+      "nella tua",
+      "*app IPTV!*"
+     ],
+     "size": 82,
+     "tint": [
+      150,
+      40,
+      120
+     ],
+     "scroll": 0.3
+    },
+    {
+     "type": "s_device",
+     "dur": 2.6,
+     "asset": "atv_movies",
+     "lines": [
+      "La tua playlist va",
+      "*in ogni player.*"
+     ],
+     "label": "APPLE TV  ·  FILM",
+     "tint": [
+      45,
+      45,
+      170
+     ],
+     "z1": 1.12,
+     "fx": 0.5
+    },
+    {
+     "type": "s_photo",
+     "dur": 2.6,
+     "lines": [
+      "Solo *guardare.*"
+     ],
+     "sub": "Senza pubblicità in mezzo."
+    },
+    {
+     "type": "s_end",
+     "dur": 2.4,
+     "lines": [
+      "Gratis",
+      "*sull'App Store.*"
+     ],
+     "a": "Kanalo · iPhone · iPad · Apple TV"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-08_10_en-72-a-year",
+   "publish": "2026-12-08T10:00:00",
+   "lang": "en",
+   "style": "hard",
+   "tpl": "HC",
+   "seed": 306,
+   "title": "$72 a year for an IPTV player?! 🤯",
+   "caption": "$72 a year just for an IPTV player?! 🤯 The player doesn't make your playlist better, it just plays it. Kanalo is free and has no ads. #iptv #iptvusa #appletv #iptvplayer #techtok",
+   "scenes": [
+    {
+     "type": "s_device",
+     "dur": 2.6,
+     "instant": true,
+     "red": true,
+     "asset": "atv_home",
+     "lines": [
+      "$72 a year",
+      "for an",
+      "*IPTV player?!*"
+     ],
+     "size": 92,
+     "label": "APPLE TV  ·  HOME",
+     "tint": [
+      150,
+      40,
+      120
+     ],
+     "z1": 1.08,
+     "fx": 0.5
+    },
+    {
+     "type": "bill",
+     "site": true,
+     "dur": 3.2,
+     "hl": [
+      "What you",
+      "*pay now:*"
+     ],
+     "note": "a typical IPTV app",
+     "items": [
+      [
+       "Subscription",
+       "$4.99 /mo"
+      ],
+      [
+       "Remove ads",
+       "$2.99"
+      ],
+      [
+       "Extra features",
+       "$9.99"
+      ]
+     ],
+     "total_label": "Per year:",
+     "total": "± $72"
+    },
+    {
+     "type": "s_phone",
+     "dur": 2.8,
+     "asset": "as_movies",
+     "lines": [
+      "Free player.",
+      "*Zero ads.*"
+     ],
+     "tint": [
+      45,
+      45,
+      170
+     ],
+     "scroll": 0.5
+    },
+    {
+     "type": "s_end",
+     "dur": 2.4,
+     "lines": [
+      "Free on the",
+      "*App Store.*"
+     ],
+     "a": "Kanalo · iPhone · iPad · Apple TV"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09_10_es-72-a-year",
+   "publish": "2026-12-09T10:00:00",
+   "lang": "es",
+   "style": "hard",
+   "tpl": "HC",
+   "seed": 307,
+   "title": "¿72 € al año por un reproductor IPTV?! 🤯",
+   "caption": "¿72 € al año solo por un reproductor IPTV?! 🤯 El reproductor no mejora tu playlist, solo la reproduce. Kanalo es gratis y sin anuncios. #iptv #iptvespaña #appletv #iptvplayer #trucos",
+   "scenes": [
+    {
+     "type": "s_device",
+     "dur": 2.6,
+     "instant": true,
+     "red": true,
+     "asset": "atv_home",
+     "lines": [
+      "72 € al año",
+      "por un reproductor",
+      "*IPTV?!*"
+     ],
+     "size": 92,
+     "label": "APPLE TV  ·  INICIO",
+     "tint": [
+      150,
+      40,
+      120
+     ],
+     "z1": 1.08,
+     "fx": 0.5
+    },
+    {
+     "type": "bill",
+     "site": true,
+     "dur": 3.2,
+     "hl": [
+      "Lo que",
+      "*pagas:*"
+     ],
+     "note": "en una app IPTV típica",
+     "items": [
+      [
+       "Suscripción",
+       "4,99 €/mes"
+      ],
+      [
+       "Sin anuncios",
+       "2,99 €"
+      ],
+      [
+       "Extras",
+       "9,99 €"
+      ]
+     ],
+     "total_label": "Al año:",
+     "total": "± 72 €"
+    },
+    {
+     "type": "s_phone",
+     "dur": 2.8,
+     "asset": "as_movies",
+     "lines": [
+      "Reproductor gratis.",
+      "*Cero anuncios.*"
+     ],
+     "tint": [
+      45,
+      45,
+      170
+     ],
+     "scroll": 0.5
+    },
+    {
+     "type": "s_end",
+     "dur": 2.4,
+     "lines": [
+      "Gratis en la",
+      "*App Store.*"
+     ],
+     "a": "Kanalo · iPhone · iPad · Apple TV"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09_12_en-empty-guide",
+   "publish": "2026-12-09T12:00:00",
+   "lang": "en",
+   "style": "tip",
+   "tpl": "T1",
+   "seed": 308,
+   "title": "Empty TV guide in your IPTV app? Fix it",
+   "caption": "TV guide says 'No information'? It's almost always one of these 3. Save it 📌 I use Kanalo, it loads the guide in the background. #iptv #iptvusa #appletv #iptvplayer #techtok",
+   "scenes": [
+    {
+     "type": "s_device",
+     "dur": 2.6,
+     "instant": true,
+     "red": true,
+     "asset": "atv_gids",
+     "lines": [
+      "TV guide says",
+      "*'No information'?*"
+     ],
+     "size": 100,
+     "label": "APPLE TV  ·  TV GUIDE",
+     "tint": [
+      150,
+      40,
+      120
+     ],
+     "z1": 1.08,
+     "fx": 0.5
+    },
+    {
+     "type": "tips",
+     "site": true,
+     "dur": 5.4,
+     "title": "3 causes",
+     "sub": "+ the fix.",
+     "items": [
+      [
+       "No EPG link added",
+       "Ask your provider for the XMLTV URL"
+      ],
+      [
+       "Channel IDs don't match",
+       "The tvg-id must match"
+      ],
+      [
+       "Wrong time zone",
+       "Set the time offset (e.g. +1h)"
+      ]
+     ]
+    },
+    {
+     "type": "s_device",
+     "dur": 2.6,
+     "asset": "atv_gids",
+     "lines": [
+      "A guide that",
+      "*just loads.*"
+     ],
+     "label": "APPLE TV  ·  TV GUIDE",
+     "tint": [
+      45,
+      45,
+      170
+     ],
+     "z1": 1.12,
+     "fx": 0.5
+    },
+    {
+     "type": "s_end",
+     "dur": 2.4,
+     "lines": [
+      "Free on the",
+      "*App Store.*"
+     ],
+     "a": "Kanalo · iPhone · iPad · Apple TV"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09_18_nl-empty-guide",
+   "publish": "2026-12-09T18:00:00",
+   "lang": "nl",
+   "style": "tip",
+   "tpl": "T1",
+   "seed": 309,
+   "title": "Lege tv-gids in je IPTV-app? Zo los je het op",
+   "caption": "Staat er bij elke zender 'Geen informatie'? Bijna altijd een van deze 3 oorzaken. Sla op 📌 Ik gebruik zelf Kanalo, die laadt de gids op de achtergrond. #iptv #iptvnederland #appletv #iptvplayer #techtok",
+   "scenes": [
+    {
+     "type": "s_device",
+     "dur": 2.6,
+     "instant": true,
+     "red": true,
+     "asset": "atv_gids",
+     "lines": [
+      "Staat er bij elke",
+      "zender",
+      "*'Geen informatie'?*"
+     ],
+     "size": 92,
+     "label": "APPLE TV  ·  TV-GIDS",
+     "tint": [
+      150,
+      40,
+      120
+     ],
+     "z1": 1.08,
+     "fx": 0.5
+    },
+    {
+     "type": "tips",
+     "site": true,
+     "dur": 5.4,
+     "title": "3 oorzaken",
+     "sub": "+ de oplossing.",
+     "items": [
+      [
+       "Geen EPG-link",
+       "Vraag je provider om de XMLTV-URL"
+      ],
+      [
+       "Zender-ID's kloppen niet",
+       "De tvg-id moet overeenkomen"
+      ],
+      [
+       "Verkeerde tijdzone",
+       "Stel het verschil in (bijv. +1 u)"
+      ]
+     ]
+    },
+    {
+     "type": "s_device",
+     "dur": 2.6,
+     "asset": "atv_gids",
+     "lines": [
+      "Een gids die",
+      "*gewoon laadt.*"
+     ],
+     "label": "APPLE TV  ·  TV-GIDS",
+     "tint": [
+      45,
+      45,
+      170
+     ],
+     "z1": 1.12,
+     "fx": 0.5
+    },
+    {
+     "type": "s_end",
+     "dur": 2.4,
+     "lines": [
+      "Gratis in de",
+      "*App Store.*"
+     ],
+     "a": "Kanalo · iPhone · iPad · Apple TV"
+    }
+   ]
+  }
+ ]
+}

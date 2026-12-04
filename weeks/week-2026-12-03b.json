@@ -1,0 +1,378 @@
+{
+ "videos": [
+  {
+   "id": "2026-12-05_10_de-privacy-login",
+   "publish": "2026-12-05T10:00:00",
+   "lang": "de",
+   "style": "tip",
+   "tpl": "T8",
+   "seed": 401,
+   "title": "Wo liegt dein IPTV-Passwort? Bei Kanalo auf deinem Gerät",
+   "caption": "Viele IPTV-Apps wollen erst ein Konto. Musst du nicht haben. Bei Kanalo bleibt dein Xtream-Login auf deinem eigenen Gerät. Kein Konto, keine Werbe-Tracker. #iptv #iptvdeutschland #appletv #iptvplayer #technik",
+   "scenes": [
+    {
+     "type": "s_device",
+     "dur": 2.6,
+     "instant": true,
+     "red": true,
+     "asset": "atv_home",
+     "lines": [
+      "Wo liegt eigentlich",
+      "dein",
+      "*IPTV-Passwort?*"
+     ],
+     "size": 92,
+     "label": "APPLE TV  ·  START",
+     "tint": [
+      150,
+      40,
+      120
+     ],
+     "z1": 1.08,
+     "fx": 0.5
+    },
+    {
+     "type": "tips",
+     "site": true,
+     "dur": 5.4,
+     "title": "Deine Daten,",
+     "sub": "dein Gerät.",
+     "items": [
+      [
+       "Kein Konto nötig",
+       "Einfach Playlist hinzufügen"
+      ],
+      [
+       "Login bleibt lokal",
+       "Dein Xtream-Passwort bleibt bei dir"
+      ],
+      [
+       "Keine Werbe-Tracker",
+       "Keine Werbung, kein Tracking"
+      ]
+     ]
+    },
+    {
+     "type": "s_device",
+     "dur": 2.6,
+     "asset": "atv_gids",
+     "lines": [
+      "Ein TV-Guide, der",
+      "*einfach lädt.*"
+     ],
+     "label": "APPLE TV  ·  TV-GUIDE",
+     "tint": [
+      45,
+      45,
+      170
+     ],
+     "z1": 1.12,
+     "fx": 0.5
+    },
+    {
+     "type": "s_end",
+     "dur": 2.4,
+     "lines": [
+      "Gratis im",
+      "*App Store.*"
+     ],
+     "a": "Kanalo · iPhone · iPad · Apple TV"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-06_10_nl-pip-whatsapp",
+   "publish": "2026-12-06T10:00:00",
+   "lang": "nl",
+   "style": "tip",
+   "tpl": "T9",
+   "seed": 402,
+   "title": "Appen en toch de wedstrijd zien? Zo doe je dat",
+   "caption": "Appen en toch de wedstrijd blijven zien? Met beeld-in-beeld blijft je zender in een hoekje van je scherm. Sla op 📌 Zit in Kanalo Pro. #iptv #iptvnederland #appletv #iptvplayer #techtok",
+   "scenes": [
+    {
+     "type": "s_phone",
+     "dur": 2.6,
+     "instant": true,
+     "red": true,
+     "asset": "as_detail",
+     "lines": [
+      "Appen én",
+      "de wedstrijd",
+      "*blijven zien?*"
+     ],
+     "size": 82,
+     "tint": [
+      150,
+      40,
+      120
+     ],
+     "scroll": 0.3
+    },
+    {
+     "type": "tips",
+     "site": true,
+     "dur": 5.4,
+     "title": "Beeld-in-beeld",
+     "sub": "op je iPhone.",
+     "items": [
+      [
+       "Start je zender",
+       "Live, film of serie"
+      ],
+      [
+       "Swipe naar je beginscherm",
+       "Het beeld blijft in een hoekje"
+      ],
+      [
+       "Gewoon doorappen",
+       "Je mist niks van de wedstrijd"
+      ]
+     ]
+    },
+    {
+     "type": "s_photo",
+     "dur": 2.6,
+     "lines": [
+      "Gewoon *kijken.*"
+     ],
+     "sub": "Zonder reclame tussendoor."
+    },
+    {
+     "type": "s_end",
+     "dur": 2.4,
+     "lines": [
+      "Gratis in de",
+      "*App Store.*"
+     ],
+     "a": "Kanalo · iPhone · iPad · Apple TV"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-07_10_it-continue-watching",
+   "publish": "2026-12-07T10:00:00",
+   "lang": "it",
+   "style": "tip",
+   "tpl": "T10",
+   "seed": 403,
+   "title": "Film a metà? Riprendi da dove eri rimasto",
+   "caption": "Hai lasciato un film a metà? In Kanalo riprendi esattamente da dove eri rimasto, anche giorni dopo. Film e serie con locandine, su iPhone, iPad e Apple TV. #iptv #iptvitalia #appletv #iptvplayer #trucchi",
+   "scenes": [
+    {
+     "type": "s_phone",
+     "dur": 2.6,
+     "instant": true,
+     "red": true,
+     "asset": "as_movies",
+     "lines": [
+      "Riprendi",
+      "*da dove eri",
+      "rimasto.*"
+     ],
+     "size": 82,
+     "tint": [
+      150,
+      40,
+      120
+     ],
+     "scroll": 0.3
+    },
+    {
+     "type": "tips",
+     "site": true,
+     "dur": 5.4,
+     "title": "Continua",
+     "sub": "a guardare.",
+     "items": [
+      [
+       "Film e serie con locandine",
+       "Tutto in ordine"
+      ],
+      [
+       "Riprendi al punto giusto",
+       "Anche dopo giorni"
+      ],
+      [
+       "iPhone, iPad e Apple TV",
+       "La tua playlist ovunque"
+      ]
+     ]
+    },
+    {
+     "type": "s_device",
+     "dur": 2.6,
+     "asset": "atv_movies",
+     "lines": [
+      "Film e serie,",
+      "*senza interruzioni.*"
+     ],
+     "label": "APPLE TV  ·  FILM",
+     "tint": [
+      45,
+      45,
+      170
+     ],
+     "z1": 1.12,
+     "fx": 0.5
+    },
+    {
+     "type": "s_end",
+     "dur": 2.4,
+     "lines": [
+      "Gratis",
+      "*sull'App Store.*"
+     ],
+     "a": "Kanalo · iPhone · iPad · Apple TV"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-08_10_en-pro-price",
+   "publish": "2026-12-08T10:00:00",
+   "lang": "en",
+   "style": "tip",
+   "tpl": "T11",
+   "seed": 404,
+   "title": "What does Kanalo Pro cost? The honest answer",
+   "caption": "What does Kanalo Pro cost? Watching is free. Pro is optional: €0.99 a month, €9.99 a year or €39.99 once. No ads either way. #iptv #iptvusa #appletv #iptvplayer #techtok",
+   "scenes": [
+    {
+     "type": "s_device",
+     "dur": 2.6,
+     "instant": true,
+     "red": true,
+     "asset": "atv_home",
+     "lines": [
+      "What does",
+      "*Kanalo Pro*",
+      "actually cost?"
+     ],
+     "size": 92,
+     "label": "APPLE TV  ·  HOME",
+     "tint": [
+      150,
+      40,
+      120
+     ],
+     "z1": 1.08,
+     "fx": 0.5
+    },
+    {
+     "type": "tips",
+     "site": true,
+     "dur": 5.4,
+     "title": "Free to watch.",
+     "sub": "Pro is optional.",
+     "items": [
+      [
+       "Free",
+       "Player, TV guide, favourites"
+      ],
+      [
+       "Pro: €0.99 a month",
+       "Or €9.99 a year"
+      ],
+      [
+       "Lifetime: €39.99",
+       "Pay once, done"
+      ]
+     ]
+    },
+    {
+     "type": "s_phone",
+     "dur": 2.8,
+     "asset": "as_movies",
+     "lines": [
+      "Free player.",
+      "*Zero ads.*"
+     ],
+     "tint": [
+      45,
+      45,
+      170
+     ],
+     "scroll": 0.5
+    },
+    {
+     "type": "s_end",
+     "dur": 2.4,
+     "lines": [
+      "Free on the",
+      "*App Store.*"
+     ],
+     "a": "Kanalo · iPhone · iPad · Apple TV"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09_18_fr-airplay",
+   "publish": "2026-12-09T18:00:00",
+   "lang": "fr",
+   "style": "tip",
+   "tpl": "T12",
+   "seed": 405,
+   "title": "Ta chaîne IPTV sur la grande télé avec AirPlay",
+   "caption": "Tu regardes sur l'iPhone mais tu veux la grande télé ? Avec AirPlay (Kanalo Pro), ta chaîne passe sur la TV en 3 secondes. Enregistre 📌 #iptv #iptvfrance #appletv #iptvplayer #astuce",
+   "scenes": [
+    {
+     "type": "s_phone",
+     "dur": 2.6,
+     "instant": true,
+     "red": true,
+     "asset": "as_detail",
+     "lines": [
+      "Ta chaîne",
+      "*sur la grande",
+      "télé ?*"
+     ],
+     "size": 82,
+     "tint": [
+      150,
+      40,
+      120
+     ],
+     "scroll": 0.3
+    },
+    {
+     "type": "tips",
+     "site": true,
+     "dur": 5.4,
+     "title": "AirPlay",
+     "sub": "en 3 secondes.",
+     "items": [
+      [
+       "Lance ta chaîne",
+       "Live, film ou série"
+      ],
+      [
+       "Touche AirPlay",
+       "Choisis ta TV ou ton Apple TV"
+      ],
+      [
+       "Regarde en grand",
+       "Avec Kanalo Pro"
+      ]
+     ]
+    },
+    {
+     "type": "s_photo",
+     "dur": 2.6,
+     "lines": [
+      "Juste *regarder.*"
+     ],
+     "sub": "Sans pub au milieu."
+    },
+    {
+     "type": "s_end",
+     "dur": 2.4,
+     "lines": [
+      "Gratuit sur",
+      "*l'App Store.*"
+     ],
+     "a": "Kanalo · iPhone · iPad · Apple TV"
+    }
+   ]
+  }
+ ]
+}
