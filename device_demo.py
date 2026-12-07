@@ -60,7 +60,43 @@ VIDEOS3 = [
          hook="Your IPTV movies,\nbut on the big screen.", seed=34),
 ]
 
+# Dec 7: week of Dec 10-14, 11 s, own background colour + language per video, hook visible in frame 0 (cover)
+VIDEOS4 = [
+    dict(id="g01_de_posters", lang="de", dev="tv", screens=["atv_movies"], dur=11, music="synthwave", seed=401,
+         bg=(20, 110, 120), hook="Deine Filme.\nEndlich mit Postern."),
+    dict(id="g02_it_detail", lang="it", dev="phone", screens=["iphone_detail"], scroll=True, dur=11, music="lofi", seed=402,
+         bg=(150, 30, 60), hook="Ogni film con locandina,\ntrailer e cast."),
+    dict(id="g03_fr_guide", lang="fr", dev="combo", screens=["atv_gids", "iphone_gids"], dur=11, music="afro", seed=403,
+         bg=(30, 60, 170), hook="Un vrai guide TV\npour ta playlist."),
+    dict(id="g04_en_atvguide", lang="en", dev="tv", screens=["atv_gids"], dur=11, music="phonk", seed=404,
+         bg=(190, 100, 20), hook="Live TV with a real guide.\nOn your Apple TV."),
+    dict(id="g05_nl_gids", lang="nl", dev="phone", screens=["iphone_gids"], scroll=True, dur=11, music="synthwave", seed=405,
+         bg=(20, 130, 70), hook="Eindelijk een echte\ntv-gids voor je IPTV."),
+    dict(id="g06_de_manage", lang="de", dev="phone", screens=["as_manage"], dur=11, music="phonk", seed=406,
+         bg=(170, 30, 140), hook="Sender, die du nie schaust?\nEinfach ausblenden."),
+    dict(id="g07_es_bigscreen", lang="es", dev="tv", screens=["atv_movies", "atv_gids"], dur=11, music="afro", seed=407,
+         bg=(80, 40, 190), hook="Tu IPTV en la tele grande.\nSin anuncios."),
+    dict(id="g08_it_combo", lang="it", dev="combo", screens=["atv_movies", "iphone_detail"], dur=11, music="lofi", seed=408,
+         bg=(10, 120, 160), hook="iPhone e Apple TV.\nUna sola app."),
+    dict(id="g09_en_subs", lang="en", dev="phone", screens=["as_subs"], dur=11, music="lofi", seed=409,
+         bg=(200, 60, 40), hook="Big subtitles.\nYour size. Your colour."),
+    dict(id="g10_fr_movies", lang="fr", dev="phone", screens=["as_movies"], dur=11, music="synthwave", seed=410,
+         bg=(170, 130, 20), hook="Ta soirée film,\nsans une seule pub."),
+]
+for _v in VIDEOS4: _v["hook0"] = True
+
+FOOT = {"en": "Kanalo · free on the App Store", "fr": "Kanalo · gratuit sur l'App Store", "de": "Kanalo · gratis im App Store",
+        "es": "Kanalo · gratis en la App Store", "it": "Kanalo · gratis sull'App Store", "nl": "Kanalo · gratis in de App Store"}
+
 BGIMG = kv.glow_bg((110, 50, 200), cy=0.52, strength=0.75, r=1000).convert("RGB")
+_BG = {}
+
+
+def bg_for(v):
+    c = v.get("bg")
+    if not c: return BGIMG
+    if c not in _BG: _BG[c] = kv.glow_bg(c, cy=0.52, strength=0.75, r=1000).convert("RGB")
+    return _BG[c]
 
 
 def shadow(img, box, r, blur=40, alpha=170):
@@ -104,7 +140,7 @@ def tvset(img, cx, cy, sw, sh, content):
 
 
 def frame(v, t):
-    d = v["dur"]; img = BGIMG.copy()
+    d = v["dur"]; img = bg_for(v).copy()
     k_in = kv.ease(kv.prog(t, 0.0, 0.7))
     rise = int((1 - k_in) * 140)
     bob = int(math.sin(t * 1.6) * 8)
@@ -132,13 +168,13 @@ def frame(v, t):
         phone(img, W // 2 + 290, 1260 + int((1 - k2) * 900) - bob, sw, sh,
               screen_content(A[scr[1]], sw, sh, kv.ease(kv.prog(t, 1.5, d - 0.8))))
     # hook text
-    ka = kv.ease(kv.prog(t, 0.15, 0.6))
+    ka = 1.0 if v.get("hook0") else kv.ease(kv.prog(t, 0.15, 0.6))
     lines = v["hook"].split("\n")
     for i, ln in enumerate(lines):
         kv.text(img, ln, W // 2, 205 + i * 92, 74, alpha=ka)
     # brand footer
     kf = kv.ease(kv.prog(t, 0.9, 1.5))
-    lab = "Kanalo · free on the App Store"; tw = kv.F(40, "SemiBold").getlength(lab)
+    lab = FOOT.get(v.get("lang", "en"), FOOT["en"]); tw = kv.F(40, "SemiBold").getlength(lab)
     x0 = int(W / 2 - (tw + 84) / 2)
     kv.logo(img, x0 + 32, 1815, 64, alpha=kf)
     kv.text(img, lab, x0 + 84, 1815, 40, alpha=kf, w="SemiBold", anchor="lm")
@@ -172,7 +208,7 @@ def render(v, out):
 if __name__ == "__main__":
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
     ids = sys.argv[2:]
-    for v in VIDEOS + VIDEOS2 + VIDEOS3:
+    for v in VIDEOS + VIDEOS2 + VIDEOS3 + VIDEOS4:
         if ids and v["id"] not in ids: continue
         if "preview" in ids:
             pass
