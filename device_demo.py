@@ -85,6 +85,39 @@ VIDEOS4 = [
 ]
 for _v in VIDEOS4: _v["hook0"] = True
 
+# Dec 14: week of Dec 15-21, 11 s, language mix from installs (EN/FR 3, DE/IT/ES/NL 2)
+VIDEOS5 = [
+    dict(id="h01_fr_detail", lang="fr", dev="phone", screens=["iphone_detail"], scroll=True, dur=11, music="afro", seed=501,
+         bg=(120, 30, 160), hook="Chaque film avec affiche,\nbande-annonce et casting."),
+    dict(id="h02_en_movies", lang="en", dev="tv", screens=["atv_movies"], dur=11, music="lofi", seed=502,
+         bg=(15, 90, 150), hook="Your IPTV movies.\nFinally with posters."),
+    dict(id="h03_de_guide", lang="de", dev="combo", screens=["atv_gids", "iphone_gids"], dur=11, music="lofi", seed=503,
+         bg=(160, 60, 20), hook="Ein echter TV-Guide.\nAuf iPhone und Apple TV."),
+    dict(id="h04_it_subs", lang="it", dev="phone", screens=["as_subs"], dur=11, music="synthwave", seed=504,
+         bg=(20, 120, 100), hook="Sottotitoli come\npiacciono a te."),
+    dict(id="h05_es_detail", lang="es", dev="phone", screens=["iphone_detail"], scroll=True, dur=11, music="phonk", seed=505,
+         bg=(170, 25, 50), hook="Cada peli con carátula,\ntráiler y reparto."),
+    dict(id="h06_nl_movies", lang="nl", dev="tv", screens=["atv_movies", "atv_gids"], dur=11, music="afro", seed=506,
+         bg=(40, 50, 140), hook="Je eigen playlist.\nOp het grote scherm."),
+    dict(id="h07_en_manage", lang="en", dev="phone", screens=["as_manage"], dur=11, music="synthwave", seed=507,
+         bg=(110, 140, 20), hook="1,000 channels?\nHide the ones you skip."),
+    dict(id="h08_fr_atvguide", lang="fr", dev="tv", screens=["atv_gids"], dur=11, music="lofi", seed=508,
+         bg=(180, 40, 110), hook="La TV en direct,\navec un vrai guide."),
+    dict(id="h09_de_movies", lang="de", dev="phone", screens=["as_movies", "iphone_detail"], dur=11, music="afro", seed=509,
+         bg=(25, 100, 60), hook="Keine Namensliste.\nEine echte Filmbibliothek."),
+    dict(id="h10_it_guide", lang="it", dev="phone", screens=["iphone_gids"], scroll=True, dur=11, music="phonk", seed=510,
+         bg=(200, 90, 30), hook="Una vera guida TV\nper la tua playlist."),
+    dict(id="h11_es_combo", lang="es", dev="combo", screens=["atv_movies", "iphone_detail"], dur=11, music="lofi", seed=511,
+         bg=(60, 30, 120), hook="iPhone y Apple TV.\nUna sola app."),
+    dict(id="h12_nl_subs", lang="nl", dev="phone", screens=["as_subs"], dur=11, music="phonk", seed=512,
+         bg=(10, 110, 170), hook="Ondertitels precies\nzoals jij wilt."),
+    dict(id="h13_en_combo", lang="en", dev="combo", screens=["atv_gids", "iphone_gids"], dur=11, music="afro", seed=513,
+         bg=(150, 20, 20), hook="Same playlist.\nEvery Apple screen."),
+    dict(id="h14_fr_manage", lang="fr", dev="phone", screens=["as_manage"], dur=11, music="synthwave", seed=514,
+         bg=(30, 130, 130), hook="1 000 chaînes ?\nCache celles que tu zappes."),
+]
+for _v in VIDEOS5: _v["hook0"] = True
+
 FOOT = {"en": "Kanalo · free on the App Store", "fr": "Kanalo · gratuit sur l'App Store", "de": "Kanalo · gratis im App Store",
         "es": "Kanalo · gratis en la App Store", "it": "Kanalo · gratis sull'App Store", "nl": "Kanalo · gratis in de App Store"}
 
@@ -208,7 +241,7 @@ def render(v, out):
 if __name__ == "__main__":
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
     ids = sys.argv[2:]
-    for v in VIDEOS + VIDEOS2 + VIDEOS3 + VIDEOS4:
+    for v in VIDEOS + VIDEOS2 + VIDEOS3 + VIDEOS4 + VIDEOS5:
         if ids and v["id"] not in ids: continue
         if "preview" in ids:
             pass
