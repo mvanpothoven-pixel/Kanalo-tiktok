@@ -48,6 +48,28 @@ def caption_png(lines, accent_line, path):
     im.save(path)
 
 
+def dialogue_png(who, text, path):
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    grad = Image.new("L", (1, H))
+    for y in range(H):
+        t = max(0.0, (y - H * 0.5) / (H * 0.5)); grad.putpixel((0, y), int(190 * min(1, t) ** 1.2))
+    shade = Image.new("RGBA", (W, H), (8, 8, 12, 255)); shade.putalpha(grad.resize((W, H))); im = Image.alpha_composite(im, shade)
+    d = ImageDraw.Draw(im); fl = font(34, "Bold"); size = 60
+    while size > 42 and d.textlength(text, font=font(size)) > W - 170: size -= 2
+    words = text.split(); rows = []; cur = ""
+    for w_ in words:
+        t = (cur + " " + w_).strip()
+        if d.textlength(t, font=font(size)) > W - 170: rows.append(cur); cur = w_
+        else: cur = t
+    rows.append(cur)
+    x, y = 84, int(H * 0.70)
+    d.ellipse((x, y + 8, x + 22, y + 30), fill=ACC); d.text((x + 34, y), who.upper(), font=fl, fill=ACC)
+    y += 54
+    for r in rows:
+        d.text((x + 3, y + 4), r, font=font(size), fill=(0, 0, 0, 140)); d.text((x, y), r, font=font(size), fill="#FFFFFF"); y += int(size * 1.2)
+    im.save(path)
+
+
 def notif_png(n, path):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     x0, y0, x1 = 60, 130, W - 60
@@ -109,14 +131,17 @@ def shot_clip(i, s):
     # overlays
     ov = []
     if s.get("lines"):
-        p = f"{TMP}/cap{i}.png"; caption_png(s["lines"], s.get("accent_line", -1), p); ov.append((p, 0.35))
+        p = f"{TMP}/cap{i}.png"; caption_png(s["lines"], s.get("accent_line", -1), p); ov.append((p, 0.35, None))
+    for j, dl in enumerate(s.get("dialogue", [])):
+        p = f"{TMP}/d{i}_{j}.png"; dialogue_png(dl["who"], dl["text"], p); ov.append((p, dl["at"], dl.get("to")))
     if s.get("notif"):
-        p = f"{TMP}/n{i}.png"; notif_png(s["notif"], p); ov.append((p, s["notif"].get("at", 1.4)))
+        p = f"{TMP}/n{i}.png"; notif_png(s["notif"], p); ov.append((p, s["notif"].get("at", 1.4), None))
     if ov:
         o2 = f"{TMP}/s{i}o.mp4"; inputs = ["-i", out]; fc = []; last = "0:v"
-        for k, (p, t0) in enumerate(ov):
+        for k, (p, t0, t1) in enumerate(ov):
             inputs += ["-loop", "1", "-t", str(dur), "-i", p]
-            fc.append(f"[{k+1}:v]format=rgba,fade=t=in:st={t0}:d=0.35:alpha=1,fade=t=out:st={dur-0.45}:d=0.35:alpha=1[o{k}]")
+            t1 = (dur - 0.45) if t1 is None else t1
+            fc.append(f"[{k+1}:v]format=rgba,fade=t=in:st={t0}:d=0.3:alpha=1,fade=t=out:st={t1}:d=0.3:alpha=1[o{k}]")
             fc.append(f"[{last}][o{k}]overlay=0:0:shortest=1[v{k}]"); last = f"v{k}"
         run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(fc), "-map", f"[{last}]", "-map", "0:a",
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "copy", o2])
