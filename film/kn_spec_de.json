@@ -1,0 +1,64 @@
+{
+ "font": "Outfit-VF.ttf",
+ "accent": "#B98AF0",
+ "music": "kn_music.mp3",
+ "ambience": 0.3,
+ "shots": [
+  {
+   "src": "k1.mp4",
+   "dur": 4.6,
+   "lines": [
+    "Filmabend.",
+    "3.000 Namen durchscrollen."
+   ],
+   "accent_line": -1
+  },
+  {
+   "src": "k2.mp4",
+   "dur": 4.6,
+   "lines": [
+    "Und dann Werbung.",
+    "Genau im besten Moment."
+   ],
+   "accent_line": 1
+  },
+  {
+   "src": "k3.mp4",
+   "dur": 4.4,
+   "lines": [
+    "Gleiche Playlist.",
+    "Jetzt in Kanalo."
+   ],
+   "accent_line": 1
+  },
+  {
+   "src": "k3.mp4",
+   "screen": "atv_movies.png",
+   "dur": 4.2,
+   "lines": [
+    "Cover, Trailer",
+    "und ein echter TV-Guide."
+   ],
+   "accent_line": 1
+  },
+  {
+   "src": "k4.mp4",
+   "dur": 4.8,
+   "lines": [
+    "Keine Werbung.",
+    "Einfach Filmabend."
+   ],
+   "accent_line": 1
+  }
+ ],
+ "end": {
+  "bg": "#160E27",
+  "logo": "kn_logo.png",
+  "logo_w": 300,
+  "logo_round": true,
+  "line1": "Deine Playlist.",
+  "line2": "Null Werbung.",
+  "sub": "Gratis im App Store",
+  "dur": 3.4
+ }
+}

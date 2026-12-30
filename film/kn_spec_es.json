@@ -1,0 +1,64 @@
+{
+ "font": "Outfit-VF.ttf",
+ "accent": "#B98AF0",
+ "music": "kn_music.mp3",
+ "ambience": 0.3,
+ "shots": [
+  {
+   "src": "k1.mp4",
+   "dur": 4.6,
+   "lines": [
+    "Noche de peli.",
+    "3.000 nombres por delante."
+   ],
+   "accent_line": -1
+  },
+  {
+   "src": "k2.mp4",
+   "dur": 4.6,
+   "lines": [
+    "Y de repente, un anuncio.",
+    "Justo en lo mejor."
+   ],
+   "accent_line": 1
+  },
+  {
+   "src": "k3.mp4",
+   "dur": 4.4,
+   "lines": [
+    "La misma playlist.",
+    "Ahora en Kanalo."
+   ],
+   "accent_line": 1
+  },
+  {
+   "src": "k3.mp4",
+   "screen": "atv_movies.png",
+   "dur": 4.2,
+   "lines": [
+    "Carátulas, tráilers",
+    "y una guía de TV de verdad."
+   ],
+   "accent_line": 1
+  },
+  {
+   "src": "k4.mp4",
+   "dur": 4.8,
+   "lines": [
+    "Sin anuncios.",
+    "Solo noche de peli."
+   ],
+   "accent_line": 1
+  }
+ ],
+ "end": {
+  "bg": "#160E27",
+  "logo": "kn_logo.png",
+  "logo_w": 300,
+  "logo_round": true,
+  "line1": "Tu playlist.",
+  "line2": "Cero anuncios.",
+  "sub": "Gratis en la App Store",
+  "dur": 3.4
+ }
+}
