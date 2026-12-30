@@ -17,9 +17,8 @@ def font(size, weight="Bold"):
 
 def bg():
     im = Image.new("RGB", (W, H), CREAM)
-    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(glow)
-    d.ellipse((-300, 900, W + 300, H + 700), fill=(221, 231, 218, 255))
-    im.paste(glow.filter(ImageFilter.GaussianBlur(120)), (0, 0), glow.filter(ImageFilter.GaussianBlur(120)))
+    m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).ellipse((-300, 900, W + 300, H + 700), fill=255)
+    im.paste(Image.new("RGB", (W, H), (221, 231, 218)), (0, 0), m.filter(ImageFilter.GaussianBlur(120)))
     return im
 
 
@@ -33,7 +32,7 @@ def device(shot, kind):
     if kind == "phone":
         sc = min(560 / scr.width, 1180 / scr.height); bez, rad, srad = 22, 78, 58
     else:
-        sc = min(960 / scr.width, 900 / scr.height); bez, rad, srad = 26, 46, 22
+        sc = min(1000 / scr.width, 940 / scr.height); bez, rad, srad = 26, 46, 22
     scr = scr.resize((int(scr.width * sc), int(scr.height * sc)), Image.LANCZOS)
     dev = Image.new("RGBA", (scr.width + 2 * bez, scr.height + 2 * bez), (0, 0, 0, 0))
     ImageDraw.Draw(dev).rounded_rectangle((0, 0, *dev.size), rad, fill=(22, 24, 23, 255))
@@ -46,7 +45,7 @@ def device(shot, kind):
 def place(im, dev, cy):
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); x = (W - dev.width) // 2; y = int(cy - dev.height / 2)
     ImageDraw.Draw(sh).rounded_rectangle((x + 10, y + 40, x + dev.width - 10, y + dev.height + 30), 60, fill=(8, 40, 28, 90))
-    im.paste(sh.filter(ImageFilter.GaussianBlur(40)), (0, 0), sh.filter(ImageFilter.GaussianBlur(40)))
+    a = sh.split()[3].filter(ImageFilter.GaussianBlur(40)); im.paste(Image.new("RGB", (W, H), (8, 40, 28)), (0, 0), a.point(lambda v: v * 0.35))
     im.paste(dev, (x, y), dev)
 
 
