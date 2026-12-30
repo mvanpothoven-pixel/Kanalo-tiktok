@@ -1,0 +1,111 @@
+{
+ "font": "Outfit-VF.ttf",
+ "accent": "#E3B64A",
+ "music": "tj_music2.mp3",
+ "ambience": 0.3,
+ "shots": [
+  {
+   "src": "t1.mp4",
+   "dur": 4.2,
+   "lines": [
+    "Zaterdagavond.",
+    "Volle zaal."
+   ],
+   "accent_line": 1
+  },
+  {
+   "src": "t2.mp4",
+   "dur": 4.2,
+   "lines": [
+    "En de telefoon",
+    "blijft maar gaan."
+   ],
+   "accent_line": 1
+  },
+  {
+   "src": "t3.mp4",
+   "dur": 4.0,
+   "lines": [
+    "Bonnetjes kwijt.",
+    "Gasten wachten."
+   ],
+   "accent_line": -1
+  },
+  {
+   "still": "tj_reveal.png",
+   "dur": 2.8,
+   "zoom": 0.04
+  },
+  {
+   "still": "feat_01.png",
+   "dur": 2.6,
+   "zoom": 0.045
+  },
+  {
+   "still": "feat_02.png",
+   "dur": 2.6,
+   "zoom": 0.045
+  },
+  {
+   "still": "feat_03.png",
+   "dur": 2.6,
+   "zoom": 0.045
+  },
+  {
+   "still": "feat_04.png",
+   "dur": 2.6,
+   "zoom": 0.045
+  },
+  {
+   "still": "feat_05.png",
+   "dur": 2.6,
+   "zoom": 0.045
+  },
+  {
+   "still": "feat_06.png",
+   "dur": 2.6,
+   "zoom": 0.045
+  },
+  {
+   "still": "feat_07.png",
+   "dur": 2.6,
+   "zoom": 0.045
+  },
+  {
+   "still": "feat_08.png",
+   "dur": 2.6,
+   "zoom": 0.045
+  },
+  {
+   "still": "feat_09.png",
+   "dur": 2.6,
+   "zoom": 0.045
+  },
+  {
+   "still": "feat_10.png",
+   "dur": 2.6,
+   "zoom": 0.045
+  },
+  {
+   "src": "t6.mp4",
+   "dur": 4.8,
+   "lines": [
+    "En jij hebt weer tijd",
+    "voor je gasten."
+   ],
+   "accent_line": 1,
+   "notif": {
+    "app": "TABLEJOY",
+    "icon": "tjsite/img/icon.png",
+    "title": "Tafel 7 · vaste gast",
+    "body": "Camille is vandaag jarig. Notenallergie genoteerd.",
+    "at": 0.9
+   }
+  },
+  {
+   "still": "tj_endcard.png",
+   "dur": 3.6,
+   "zoom": 0.03
+  }
+ ]
+}

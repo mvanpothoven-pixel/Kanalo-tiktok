@@ -75,7 +75,12 @@ def notif_png(n, path):
 def shot_clip(i, s):
     out = f"{TMP}/s{i}.mp4"; dur = s["dur"]
     vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1"
-    if s.get("screen"):
+    if s.get("still"):
+        frames = int(dur * FPS)
+        run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", s["still"], "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+             "-filter_complex", f"[0:v]scale={W*2}:{H*2},zoompan=z='1+{s.get('zoom',0.05)}*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS},setsar=1[v]",
+             "-map", "[v]", "-map", "1:a", "-t", str(dur), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "44100", out])
+    elif s.get("screen"):
         # background: blurred still of src (or dark), real app screen in a TV frame with slow zoom
         bg = f"{TMP}/bg{i}.png"
         if s.get("src"):
@@ -139,7 +144,8 @@ def end_clip(e, dur):
 
 clips = [shot_clip(i, s) for i, s in enumerate(spec["shots"])]
 durs = [s["dur"] for s in spec["shots"]]
-clips.append(end_clip(spec["end"], spec["end"].get("dur", 3.2))); durs.append(spec["end"].get("dur", 3.2))
+if spec.get("end"):
+    clips.append(end_clip(spec["end"], spec["end"].get("dur", 3.2))); durs.append(spec["end"].get("dur", 3.2))
 # xfade chain
 inputs = []; [inputs.extend(["-i", c]) for c in clips]
 fc = []; lv, la = "0:v", "0:a"; t = durs[0]
