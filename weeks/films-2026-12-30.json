@@ -1,10 +1,72 @@
-{"note":"Hello Vera-style brand films (30 Dec 2026). AI shots: Higgsfield seedance_2_0_mini (5 cr/shot) with character refs from soul_cinematic; real product screens from tablejoy.app/marketing and repo assets; composed with film/compose.py in the Higgsfield sandbox. Media URLs are Higgsfield uploads (public). Not yet scheduled: waiting for Mike's OK.",
- "characters":{"tablejoy_owner":"30c7fbd5-1e89-4c2b-99f6-8ce9ae6b0086","kanalo_couple":"114530d2-c116-4e78-9241-bf40218b75cf"},
- "films":[
-  {"id":"tablejoy_film2","brand":"tablejoy","lang":"nl","dur":44.4,"url":"https://d2ol7oe51mr4n9.cloudfront.net/user_3LpbOb63jbe7Y5BZbS6nWjvZajG/ef99fac2-9ef6-45b3-a91b-4c1d120fecca.mp4","scheduled":false},
-  {"id":"kanalo2_nl","brand":"kanalo","lang":"nl","dur":33.2,"url":"https://d2ol7oe51mr4n9.cloudfront.net/user_3LpbOb63jbe7Y5BZbS6nWjvZajG/7f036fd6-51a3-419e-8dc1-946ee3a0e3fd.mp4","scheduled":false},
-  {"id":"kanalo2_en","brand":"kanalo","lang":"en","dur":33.2,"url":"https://d2ol7oe51mr4n9.cloudfront.net/user_3LpbOb63jbe7Y5BZbS6nWjvZajG/3763e3d4-aadf-44ca-8854-7d3887931182.mp4","scheduled":false},
-  {"id":"kanalo2_fr","brand":"kanalo","lang":"fr","dur":33.2,"url":"https://d2ol7oe51mr4n9.cloudfront.net/user_3LpbOb63jbe7Y5BZbS6nWjvZajG/856b9968-49d2-46eb-9c20-7ea5059b803e.mp4","scheduled":false},
-  {"id":"kanalo2_de","brand":"kanalo","lang":"de","dur":33.2,"url":"https://d2ol7oe51mr4n9.cloudfront.net/user_3LpbOb63jbe7Y5BZbS6nWjvZajG/6547858e-f48e-4ca0-b74b-e3a6020ee4df.mp4","scheduled":false},
-  {"id":"kanalo2_es","brand":"kanalo","lang":"es","dur":33.2,"url":"https://d2ol7oe51mr4n9.cloudfront.net/user_3LpbOb63jbe7Y5BZbS6nWjvZajG/075c14e6-2f7f-4337-845e-fcd692cf6c47.mp4","scheduled":false},
-  {"id":"kanalo2_it","brand":"kanalo","lang":"it","dur":33.2,"url":"https://d2ol7oe51mr4n9.cloudfront.net/user_3LpbOb63jbe7Y5BZbS6nWjvZajG/632bd03f-8493-4618-8d17-f682a8c625a4.mp4","scheduled":false}]}
+{
+ "note": "Hello Vera-style brand films (30 Dec 2026). AI shots: Higgsfield seedance_2_0_mini (5 cr/shot) with character refs from soul_cinematic; real product screens from tablejoy.app/marketing and repo assets; composed with film/compose.py in the Higgsfield sandbox. Media URLs are Higgsfield uploads (public). Not yet scheduled: waiting for Mike's OK.",
+ "characters": {
+  "tablejoy_owner": "30c7fbd5-1e89-4c2b-99f6-8ce9ae6b0086",
+  "kanalo_couple": "114530d2-c116-4e78-9241-bf40218b75cf"
+ },
+ "films": [
+  {
+   "id": "tablejoy_film2",
+   "brand": "tablejoy",
+   "lang": "nl",
+   "dur": 44.4,
+   "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3LpbOb63jbe7Y5BZbS6nWjvZajG/ef99fac2-9ef6-45b3-a91b-4c1d120fecca.mp4",
+   "scheduled": true,
+   "publish": "2026-12-31T12:00:00"
+  },
+  {
+   "id": "kanalo2_nl",
+   "brand": "kanalo",
+   "lang": "nl",
+   "dur": 33.2,
+   "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3LpbOb63jbe7Y5BZbS6nWjvZajG/7f036fd6-51a3-419e-8dc1-946ee3a0e3fd.mp4",
+   "scheduled": false,
+   "rejected": "Mike 30 dec: 'heel slecht, moet ander script zijn' - not to be scheduled"
+  },
+  {
+   "id": "kanalo2_en",
+   "brand": "kanalo",
+   "lang": "en",
+   "dur": 33.2,
+   "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3LpbOb63jbe7Y5BZbS6nWjvZajG/3763e3d4-aadf-44ca-8854-7d3887931182.mp4",
+   "scheduled": false,
+   "rejected": "Mike 30 dec: 'heel slecht, moet ander script zijn' - not to be scheduled"
+  },
+  {
+   "id": "kanalo2_fr",
+   "brand": "kanalo",
+   "lang": "fr",
+   "dur": 33.2,
+   "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3LpbOb63jbe7Y5BZbS6nWjvZajG/856b9968-49d2-46eb-9c20-7ea5059b803e.mp4",
+   "scheduled": false,
+   "rejected": "Mike 30 dec: 'heel slecht, moet ander script zijn' - not to be scheduled"
+  },
+  {
+   "id": "kanalo2_de",
+   "brand": "kanalo",
+   "lang": "de",
+   "dur": 33.2,
+   "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3LpbOb63jbe7Y5BZbS6nWjvZajG/6547858e-f48e-4ca0-b74b-e3a6020ee4df.mp4",
+   "scheduled": false,
+   "rejected": "Mike 30 dec: 'heel slecht, moet ander script zijn' - not to be scheduled"
+  },
+  {
+   "id": "kanalo2_es",
+   "brand": "kanalo",
+   "lang": "es",
+   "dur": 33.2,
+   "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3LpbOb63jbe7Y5BZbS6nWjvZajG/075c14e6-2f7f-4337-845e-fcd692cf6c47.mp4",
+   "scheduled": false,
+   "rejected": "Mike 30 dec: 'heel slecht, moet ander script zijn' - not to be scheduled"
+  },
+  {
+   "id": "kanalo2_it",
+   "brand": "kanalo",
+   "lang": "it",
+   "dur": 33.2,
+   "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3LpbOb63jbe7Y5BZbS6nWjvZajG/632bd03f-8493-4618-8d17-f682a8c625a4.mp4",
+   "scheduled": false,
+   "rejected": "Mike 30 dec: 'heel slecht, moet ander script zijn' - not to be scheduled"
+  }
+ ]
+}
