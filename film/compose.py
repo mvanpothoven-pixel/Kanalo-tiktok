@@ -34,7 +34,7 @@ def caption_png(lines, accent_line, path):
         t = max(0.0, (y - H * 0.45) / (H * 0.55)); grad.putpixel((0, y), int(200 * min(1, t) ** 1.3))
     shade = Image.new("RGBA", (W, H), (8, 8, 12, 255)); shade.putalpha(grad.resize((W, H)))
     im = Image.alpha_composite(im, shade)
-    d = ImageDraw.Draw(im); f = font(66)
+    d = ImageDraw.Draw(im); f = font(74)
     y = int(H * 0.60)
     for i, ln in enumerate(lines):
         col = ACC if i == accent_line else "#FFFFFF"
@@ -42,31 +42,31 @@ def caption_png(lines, accent_line, path):
         x = (W - tw) / 2
         d.text((x + 3, y + 4), ln, font=f, fill=(0, 0, 0, 140))
         d.text((x, y), ln, font=f, fill=col)
-        y += 84
+        y += 92
     im.save(path)
 
 
 def notif_png(n, path):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     x0, y0, x1 = 60, 130, W - 60
-    fb, ft, fs = font(30, "SemiBold"), font(40, "Bold"), font(34, "Regular")
+    fb, ft, fs = font(34, "SemiBold"), font(50, "Bold"), font(42, "Regular")
     body = n["body"]; words = body.split(); rows = []; cur = ""
     for w_ in words:
         t = (cur + " " + w_).strip()
         if d.textlength(t, font=fs) > (x1 - x0 - 80): rows.append(cur); cur = w_
         else: cur = t
     rows.append(cur)
-    y1 = y0 + 150 + 46 * len(rows)
+    y1 = y0 + 186 + 56 * len(rows)
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((x0, y0 + 14, x1, y1 + 14), 38, fill=(0, 0, 0, 110))
     im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(18))); d = ImageDraw.Draw(im)
     d.rounded_rectangle((x0, y0, x1, y1), 38, fill=(250, 246, 236, 245))
     if n.get("icon"):
-        ic = Image.open(n["icon"]).convert("RGBA").resize((54, 54)); mask = Image.new("L", (54, 54), 0)
-        ImageDraw.Draw(mask).rounded_rectangle((0, 0, 54, 54), 13, fill=255); im.paste(ic, (x0 + 36, y0 + 28), mask)
-    d.text((x0 + 106, y0 + 38), n["app"], font=fb, fill=(110, 110, 110))
-    d.text((x1 - 90, y0 + 38), n.get("time", "nu"), font=fb, fill=(140, 140, 140))
-    d.text((x0 + 36, y0 + 100), n["title"], font=ft, fill=(25, 25, 25))
-    for i, r in enumerate(rows): d.text((x0 + 36, y0 + 152 + 46 * i), r, font=fs, fill=(60, 60, 60))
+        ic = Image.open(n["icon"]).convert("RGBA").resize((64, 64)); mask = Image.new("L", (64, 64), 0)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, 64, 64), 15, fill=255); im.paste(ic, (x0 + 36, y0 + 26), mask)
+    d.text((x0 + 118, y0 + 40), n["app"], font=fb, fill=(110, 110, 110))
+    d.text((x1 - 100, y0 + 40), n.get("time", "nu"), font=fb, fill=(140, 140, 140))
+    d.text((x0 + 36, y0 + 112), n["title"], font=ft, fill=(25, 25, 25))
+    for i, r in enumerate(rows): d.text((x0 + 36, y0 + 178 + 56 * i), r, font=fs, fill=(60, 60, 60))
     im.save(path)
 
 
