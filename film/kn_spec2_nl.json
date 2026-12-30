@@ -1,0 +1,79 @@
+{
+ "font": "Outfit-VF.ttf",
+ "accent": "#B98AF0",
+ "music": "kn_music2.mp3",
+ "ambience": 0.3,
+ "shots": [
+  {
+   "src": "k1.mp4",
+   "dur": 4.2,
+   "lines": [
+    "Filmavond.",
+    "Scrollen door 3.000 namen."
+   ],
+   "accent_line": -1
+  },
+  {
+   "src": "k2.mp4",
+   "dur": 4.2,
+   "lines": [
+    "En dan reclame.",
+    "Net op het mooiste moment."
+   ],
+   "accent_line": 1
+  },
+  {
+   "src": "k3.mp4",
+   "dur": 4.0,
+   "lines": [
+    "Zelfde playlist.",
+    "Nu in Kanalo."
+   ],
+   "accent_line": 1
+  },
+  {
+   "still": "kn_reveal_nl.png",
+   "dur": 2.6,
+   "zoom": 0.04
+  },
+  {
+   "still": "kfeat_nl_01.png",
+   "dur": 2.7,
+   "zoom": 0.045
+  },
+  {
+   "still": "kfeat_nl_02.png",
+   "dur": 2.7,
+   "zoom": 0.045
+  },
+  {
+   "still": "kfeat_nl_03.png",
+   "dur": 2.7,
+   "zoom": 0.045
+  },
+  {
+   "still": "kfeat_nl_04.png",
+   "dur": 2.7,
+   "zoom": 0.045
+  },
+  {
+   "still": "kfeat_nl_05.png",
+   "dur": 2.7,
+   "zoom": 0.045
+  },
+  {
+   "src": "k4.mp4",
+   "dur": 4.6,
+   "lines": [
+    "Geen reclame.",
+    "Gewoon filmavond."
+   ],
+   "accent_line": 1
+  },
+  {
+   "still": "kn_endcard_nl.png",
+   "dur": 3.6,
+   "zoom": 0.03
+  }
+ ]
+}

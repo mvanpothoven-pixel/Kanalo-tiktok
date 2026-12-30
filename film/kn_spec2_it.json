@@ -1,0 +1,79 @@
+{
+ "font": "Outfit-VF.ttf",
+ "accent": "#B98AF0",
+ "music": "kn_music2.mp3",
+ "ambience": 0.3,
+ "shots": [
+  {
+   "src": "k1.mp4",
+   "dur": 4.2,
+   "lines": [
+    "Serata film.",
+    "3.000 nomi da scorrere."
+   ],
+   "accent_line": -1
+  },
+  {
+   "src": "k2.mp4",
+   "dur": 4.2,
+   "lines": [
+    "E poi la pubblicità.",
+    "Proprio sul più bello."
+   ],
+   "accent_line": 1
+  },
+  {
+   "src": "k3.mp4",
+   "dur": 4.0,
+   "lines": [
+    "Stessa playlist.",
+    "Ora su Kanalo."
+   ],
+   "accent_line": 1
+  },
+  {
+   "still": "kn_reveal_it.png",
+   "dur": 2.6,
+   "zoom": 0.04
+  },
+  {
+   "still": "kfeat_it_01.png",
+   "dur": 2.7,
+   "zoom": 0.045
+  },
+  {
+   "still": "kfeat_it_02.png",
+   "dur": 2.7,
+   "zoom": 0.045
+  },
+  {
+   "still": "kfeat_it_03.png",
+   "dur": 2.7,
+   "zoom": 0.045
+  },
+  {
+   "still": "kfeat_it_04.png",
+   "dur": 2.7,
+   "zoom": 0.045
+  },
+  {
+   "still": "kfeat_it_05.png",
+   "dur": 2.7,
+   "zoom": 0.045
+  },
+  {
+   "src": "k4.mp4",
+   "dur": 4.6,
+   "lines": [
+    "Zero pubblicità.",
+    "Solo serata film."
+   ],
+   "accent_line": 1
+  },
+  {
+   "still": "kn_endcard_it.png",
+   "dur": 3.6,
+   "zoom": 0.03
+  }
+ ]
+}
