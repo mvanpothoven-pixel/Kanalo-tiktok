@@ -34,7 +34,9 @@ def caption_png(lines, accent_line, path):
         t = max(0.0, (y - H * 0.45) / (H * 0.55)); grad.putpixel((0, y), int(200 * min(1, t) ** 1.3))
     shade = Image.new("RGBA", (W, H), (8, 8, 12, 255)); shade.putalpha(grad.resize((W, H)))
     im = Image.alpha_composite(im, shade)
-    d = ImageDraw.Draw(im); f = font(74)
+    d = ImageDraw.Draw(im); size = 74
+    while size > 50 and max(d.textlength(l, font=font(size)) for l in lines) > W - 120: size -= 2
+    f = font(size)
     y = int(H * 0.60)
     for i, ln in enumerate(lines):
         col = ACC if i == accent_line else "#FFFFFF"
@@ -42,7 +44,7 @@ def caption_png(lines, accent_line, path):
         x = (W - tw) / 2
         d.text((x + 3, y + 4), ln, font=f, fill=(0, 0, 0, 140))
         d.text((x, y), ln, font=f, fill=col)
-        y += 92
+        y += int(size * 1.24)
     im.save(path)
 
 
@@ -81,10 +83,14 @@ def shot_clip(i, s):
             Image.open(bg).filter(ImageFilter.GaussianBlur(28)).point(lambda p: p * 0.45).save(bg)
         else:
             Image.new("RGB", (W, H), (12, 12, 16)).save(bg)
-        scr = Image.open(s["screen"]).convert("RGB"); sw = 1000; sh_ = int(scr.height * sw / scr.width)
-        scr = scr.resize((sw, sh_)); fr = Image.new("RGBA", (sw + 24, sh_ + 24), (18, 18, 20, 255)); fr.paste(scr, (12, 12))
+        scr = Image.open(s["screen"]).convert("RGB"); sc = min(1000 / scr.width, 1180 / scr.height); sw = int(scr.width * sc); sh_ = int(scr.height * sc)
+        scr = scr.resize((sw, sh_)); fr = Image.new("RGBA", (sw + 24, sh_ + 24), (0, 0, 0, 0)); m = Image.new("L", fr.size, 0)
+        ImageDraw.Draw(m).rounded_rectangle((0, 0, *fr.size), 46 if sh_ >= 900 else 18, fill=255)
+        ImageDraw.Draw(fr).rounded_rectangle((0, 0, *fr.size), 46 if sh_ >= 900 else 18, fill=(18, 18, 20, 255))
+        sm = Image.new("L", scr.size, 0); ImageDraw.Draw(sm).rounded_rectangle((0, 0, *scr.size), 36 if sh_ >= 900 else 10, fill=255)
+        fr.paste(scr, (12, 12), sm)
         base = Image.open(bg).convert("RGBA"); glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        top = int(H * 0.30)
+        top = int(H * 0.30) if sh_ < 900 else 70
         ImageDraw.Draw(glow).rounded_rectangle(((W - sw) // 2 - 30, top - 30, (W + sw) // 2 + 30, top + sh_ + 50), 30, fill=(120, 150, 255, 90))
         base = Image.alpha_composite(base, glow.filter(ImageFilter.GaussianBlur(40)))
         base.paste(fr, ((W - sw) // 2 - 12, top - 12), fr); still = f"{TMP}/still{i}.png"; base.convert("RGB").save(still)
