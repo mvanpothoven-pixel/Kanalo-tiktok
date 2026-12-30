@@ -1,8 +1,10 @@
 {
- "note": "Hello Vera-style brand films (30 Dec 2026). AI shots: Higgsfield seedance_2_0_mini (5 cr/shot) with character refs from soul_cinematic; real product screens from tablejoy.app/marketing and repo assets; composed with film/compose.py in the Higgsfield sandbox. Media URLs are Higgsfield uploads (public). Not yet scheduled: waiting for Mike's OK.",
+ "note": "Hello Vera-style brand films (30 Dec 2026). AI shots: Higgsfield seedance_2_0_mini (5 cr/shot) with character refs from soul_cinematic; real product screens from tablejoy.app/marketing and repo assets; composed with film/compose.py in the Higgsfield sandbox. Media URLs are Higgsfield uploads (public). Not yet scheduled: waiting for Mike's OK. 30 Dec: Kanalo v3 'Opa en de kleinzoon' approved by Mike and scheduled 30 Dec-4 Jan 18:00 (EN,FR,IT,DE,ES,NL).",
  "characters": {
   "tablejoy_owner": "30c7fbd5-1e89-4c2b-99f6-8ce9ae6b0086",
-  "kanalo_couple": "114530d2-c116-4e78-9241-bf40218b75cf"
+  "kanalo_couple": "114530d2-c116-4e78-9241-bf40218b75cf",
+  "opa": "8f681af5-2ad1-455b-95d1-1db0a84cec54",
+  "kleinzoon": "0cd31769-612a-4283-a173-4c228f7abfd7"
  },
  "films": [
   {
@@ -67,6 +69,66 @@
    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3LpbOb63jbe7Y5BZbS6nWjvZajG/632bd03f-8493-4618-8d17-f682a8c625a4.mp4",
    "scheduled": false,
    "rejected": "Mike 30 dec: 'heel slecht, moet ander script zijn' - not to be scheduled"
+  },
+  {
+   "id": "kanalo3_opa_en",
+   "brand": "kanalo",
+   "lang": "en",
+   "dur": 43.1,
+   "story": "Opa en de kleinzoon",
+   "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3LpbOb63jbe7Y5BZbS6nWjvZajG/dbe98a84-fd71-49c7-a01e-74278a9a2af7.mp4",
+   "scheduled": true,
+   "publish": "2026-12-30T18:00:00"
+  },
+  {
+   "id": "kanalo3_opa_fr",
+   "brand": "kanalo",
+   "lang": "fr",
+   "dur": 43.1,
+   "story": "Opa en de kleinzoon",
+   "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3LpbOb63jbe7Y5BZbS6nWjvZajG/a1a49f9b-731a-4280-8e43-fc0656765ddf.mp4",
+   "scheduled": true,
+   "publish": "2026-12-31T18:00:00"
+  },
+  {
+   "id": "kanalo3_opa_it",
+   "brand": "kanalo",
+   "lang": "it",
+   "dur": 43.1,
+   "story": "Opa en de kleinzoon",
+   "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3LpbOb63jbe7Y5BZbS6nWjvZajG/8407b053-9269-4264-93df-bf4ee1aeb054.mp4",
+   "scheduled": true,
+   "publish": "2027-01-01T18:00:00"
+  },
+  {
+   "id": "kanalo3_opa_de",
+   "brand": "kanalo",
+   "lang": "de",
+   "dur": 43.1,
+   "story": "Opa en de kleinzoon",
+   "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3LpbOb63jbe7Y5BZbS6nWjvZajG/26b448f7-ba28-42f1-a68e-8c6a8c492710.mp4",
+   "scheduled": true,
+   "publish": "2027-01-02T18:00:00"
+  },
+  {
+   "id": "kanalo3_opa_es",
+   "brand": "kanalo",
+   "lang": "es",
+   "dur": 43.1,
+   "story": "Opa en de kleinzoon",
+   "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3LpbOb63jbe7Y5BZbS6nWjvZajG/8b8460e0-86aa-4dc4-9c03-63c58b13b187.mp4",
+   "scheduled": true,
+   "publish": "2027-01-03T18:00:00"
+  },
+  {
+   "id": "kanalo3_opa_nl",
+   "brand": "kanalo",
+   "lang": "nl",
+   "dur": 43.1,
+   "story": "Opa en de kleinzoon",
+   "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3LpbOb63jbe7Y5BZbS6nWjvZajG/072cafac-82cc-4103-aa53-63cda911a0e3.mp4",
+   "scheduled": true,
+   "publish": "2027-01-04T18:00:00"
   }
  ]
 }
